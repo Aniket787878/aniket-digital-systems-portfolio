@@ -41,7 +41,7 @@ stay public** (the Vercel free plan blocks deploys from a private repo).
 
 ## How to work here (global Main + Subagent pattern)
 
-Follows `~/.claude/CLAUDE.md`: Sonnet 5.5 Medium main session; Haiku subagents
+Follows `~/.claude/CLAUDE.md`: Sonnet Medium main session; Haiku subagents
 for search, logs, renders and anything reading more than ~5 files (return paths
 and a summary, not contents); Sonnet for scoped edits and tests; Opus only when
 asked. Films follow `remotion/CLAUDE.md` (shot list approved before any code,

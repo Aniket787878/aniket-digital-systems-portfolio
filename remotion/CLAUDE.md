@@ -4,9 +4,9 @@ Applies to everything under `remotion/`. Keep it short; the agent reads it every
 The render pipeline (`scripts/render-videos.sh`, `public/videos/`) is described in the root CLAUDE.md under "Product films".
 
 ## Models (set per session or per subagent)
-- Main session: Sonnet 5.5, Medium effort. Writes scenes, animation and audio code.
-- Raise to High or use Opus 5.5 only for: storyboard and shot list, complex timing or choreography, syncing animation to audio beats, and the final review of a finished cut.
-- Haiku 4.5 subagents: ffmpeg commands, file conversion, trimming, batch renders, reading render logs, asset resizing.
+- Main session: Sonnet, medium effort. Writes scenes, animation and audio code.
+- Raise to high or use Opus only for: storyboard and shot list, complex timing or choreography, syncing animation to audio beats, and the final review of a finished cut.
+- Haiku subagents: ffmpeg commands, file conversion, trimming, batch renders, reading render logs, asset resizing.
 - Escalate one tier only after a failed attempt.
 
 ## Workflow (always in this order)

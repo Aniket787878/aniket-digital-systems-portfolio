@@ -1,0 +1,27 @@
+/* /contact: one screen, three large rows. Nested under .contact. */
+.contact{
+min-height:calc(100svh - 90px);display:grid;align-items:center;padding:4vh 0 10vh;
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:center}
+h1{max-width:9ch}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:center;min-height:104px;padding:1rem 1.4rem;border-radius:16px;background:#fff;color:#1d1a17;box-shadow:-18px 24px 52px -24px rgba(74,50,34,.3);text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.row b{font:500 2rem/1.1 Archivo,sans-serif;letter-spacing:-.035em}
+.row span{grid-column:1;color:#5a544e;font-size:18px;margin-top:.3rem;overflow-wrap:anywhere}
+.row:after{content:"\2192";grid-column:2;grid-row:1/3;font:400 1.6rem/1 system-ui,sans-serif}
+li+li{margin-top:12px}
+li .btn{width:100%;height:76px;justify-content:space-between;padding:0 1.4rem;border-radius:16px;font:600 1.35rem Inter,sans-serif}
+li .btn:after{content:"\2192";font:400 1.6rem/1 system-ui,sans-serif}
+.lede{margin-top:1.8rem}
+.tag{margin-top:.4rem}
+.row:focus-visible,li .btn:focus-visible{border-radius:16px}
+@media (hover:hover){.row:hover{transform:translateY(-2px)}}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr);gap:2rem;max-width:620px}h1{max-width:12ch}}
+@media (max-width:820px){
+  align-items:start;padding:1rem 0 6vh;
+  h1{font-size:2.75rem}
+  .row{min-height:88px;padding:.8rem 1.1rem}
+  .row b{font-size:1.6rem}
+  .row span{font-size:16px}
+  li .btn{height:64px;font-size:1.15rem;padding:0 1.1rem}
+  .lede{margin-top:1.3rem}
+}
+}

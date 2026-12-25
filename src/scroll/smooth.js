@@ -15,7 +15,7 @@
      it never moves the page with a transform, so position: sticky, Motion's
      useScroll and StringTune's scroll reading all see the real scroll.
 */
-import { REDUCED } from '../interactions/controller.js'
+import { REDUCED } from './reduced.js'
 
 const CAN_HOVER = '(any-hover: hover)'
 

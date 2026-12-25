@@ -1,44 +1,16 @@
 import { Link } from 'react-router-dom'
 import { useDocumentTitle } from '../useDocumentTitle.js'
+import { useSky } from '../sky/useSky.js'
+import './plain.css'
 
 export default function NotFoundPage() {
   useDocumentTitle('Page not found · Aniket')
+  useSky(26.5)
   return (
-    <section className="container error-page">
-      <p className="eyebrow">404</p>
-      <h1>This page doesn&rsquo;t exist</h1>
-      <p className="page-lede">
-        The link is broken or the page has moved. Nothing went wrong on your
-        end. Here is the rest of the site.
-      </p>
-
-      <ul className="project-list">
-        <li>
-          <Link to="/">
-            <h2>Home</h2>
-            <div className="project-meta">
-              <span>Start here</span>
-            </div>
-          </Link>
-        </li>
-        <li>
-          <Link to="/projects">
-            <h2>Projects</h2>
-            <div className="project-meta">
-              <span>The work</span>
-            </div>
-          </Link>
-        </li>
-        <li>
-          <Link to="/contact">
-            <h2>Get in touch</h2>
-            <span className="arrow-link">
-              Tell me what you were looking for{' '}
-              <span className="arrow">&rarr;</span>
-            </span>
-          </Link>
-        </li>
-      </ul>
-    </section>
+    <div className="wrap plain">
+      <h1 className="h-xl">Nothing here at this hour.</h1>
+      <p className="lede">This page does not exist, or it has moved.</p>
+      <div className="act"><Link className="btn" to="/">Go to the start</Link><Link className="wa" to="/projects">See the work</Link></div>
+    </div>
   )
 }

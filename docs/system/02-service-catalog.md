@@ -2,12 +2,13 @@
 
 What you sell. Concrete, priceable, deliverable.
 
+**The site shows no prices, by the owner's decision of 26 Dec 2026.** This
+catalogue is for calls and quotes.
+
 ## Three service areas (2026-09-30)
 
 The offers are grouped into three areas, each with its own page on the site
-(`/websites`, `/software`, `/ai`) and its own `lane` in `packages` in
-`src/data.js`, which is where the prices on the site come from. Positioning:
-`05-icp-positioning.md`.
+(`/websites`, `/software`, `/ai`). Positioning: `05-icp-positioning.md`.
 
 **Prices confirmed 2026-10-01.** Aniket chose premium rupee prices to match the
 raised USD ones. The USD figures are set per market, not converted.
@@ -35,19 +36,11 @@ raised USD ones. The USD figures are set per market, not converted.
 | Ops Automation Sprint | ₹40k – ₹80k | $1,900 – $3,200 | 2 weeks | 3-5 n8n workflows connecting existing tools (was Offer A) |
 | AI Assistant Build | ₹80k – ₹1.5L | $2,900 – $4,900 | 3 weeks | A Claude-powered assistant on the client's own documents (was Offer B) |
 
-The paid AI Roadmap Session is not the free 15-minute call every page offers.
+The paid AI Roadmap Session is not the free 15-minute call.
 The free call is for deciding whether and where to start; the session is the
 paid piece of work that produces the written plan.
 
-## Pricing framing (for the site + calls)
-
-The site's closing band states one starting price per area, built from
-`services[].from` in `src/data.js` into `site.pricingAnchor`:
-
-> Websites from ₹35,000. AI and automation from ₹20,000. Custom software from ₹1.5L.
-
-If an entry price moves, change it in `packages` and in that area's `from`
-together, or the card and the anchor will disagree.
+## Pricing framing (for calls)
 
 - Never quote hourly — always fixed-scope
 - Always name a **timeline** (buyers buy speed as much as output)

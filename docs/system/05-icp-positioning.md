@@ -117,12 +117,11 @@ was made before weighting what he has actually shipped:
 
 - **Care Journey Platform** — a full online clinical care platform (12-week IOP): ten-stage patient
   journey, gated curriculum engine, signed-URL video, four role-scoped portals, a
-  query-layer privacy boundary, Razorpay + Cal.com + n8n, deployed to Cloudflare
-  Workers over a Tailscale tunnel to self-hosted Postgres. Next.js 16 / React 19 /
-  Drizzle / Better-Auth.
+  query-layer privacy boundary, Razorpay + Cal.com + n8n, deployed and
+  looked after by him.
 - **Clinic staff app (practice-management PWA)** — a clinic's entire operational loop: offline
   PWA, session recording → transcription → AI clinical notes, HMAC-verified
-  payments, a per-person capability system, 750+ clients across 11 therapists.
+  payments, a per-person capability system.
 
 Two shipped, hard, full-stack systems is not a service list — it is proof. That
 flips "I build everything" from the generalist trap (weak, competes on price against

@@ -119,6 +119,11 @@
   }
 }
 
+/* The first tile's picture is 16:9 and has words near its edges. */
+.wf-grid > li:first-child .wf-tile-media {
+  aspect-ratio: 16 / 9;
+}
+
 .wf-tile-title {
   margin-top: 0.875rem;
   font-size: 1.0625rem;
@@ -142,10 +147,6 @@
   .wf-grid > li:first-child,
   .wf-grid > li:last-child:nth-child(even) {
     grid-column: 1 / -1;
-  }
-
-  .wf-grid > li:first-child .wf-tile-media {
-    aspect-ratio: 16 / 9;
   }
 }
 

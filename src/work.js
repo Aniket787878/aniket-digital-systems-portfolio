@@ -46,15 +46,6 @@ const conceptWork = concepts.map((c) => ({
 
 export const work = [
   {
-    id: 'therapist-pwa',
-    type: 'software',
-    title: 'Clinic Staff App',
-    status: 'In daily use · illustrated',
-    live: true,
-    media: image(`/covers/therapist-pwa.png${COVER_V}`, 'Illustration with no client data: a recorded session becomes a draft note, and the therapist approves it.', 1600, 900, '50% 50%'),
-    to: '/projects/therapist-pwa'
-  },
-  {
     id: 'bill-tracker',
     type: 'software',
     title: 'Bill Tracker',
@@ -63,6 +54,15 @@ export const work = [
     media: image('/work/bill-tracker.webp', 'The bill tracker dashboard, filled with made-up bills.', 1440, 900),
     to: '/projects/bill-tracker',
     stage: true
+  },
+  {
+    id: 'therapist-pwa',
+    type: 'software',
+    title: 'Clinic Staff App',
+    status: 'In daily use · illustrated',
+    live: true,
+    media: image(`/covers/therapist-pwa.png${COVER_V}`, 'Illustration with no client data: a recorded session becomes a draft note, and the therapist approves it.', 1600, 900, '50% 50%'),
+    to: '/projects/therapist-pwa'
   },
   {
     id: 'shared-inbox',

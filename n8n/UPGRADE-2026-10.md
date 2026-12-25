@@ -5,7 +5,7 @@ running unchanged until Aniket imports these by hand. Based on
 `docs/outreach/2026-10-09-funnel-strategy.md` (sections 2 and 4).
 
 **Rule: WhatsApp only as click-to-chat links (`wa.me`).** No workflow here
-connects a WhatsApp number, Business account, API or credential, Mindset's or
+connects a WhatsApp number, Business account, API or credential, a client's or
 anyone else's. Every follow-up goes by email.
 
 ## What the site already sends

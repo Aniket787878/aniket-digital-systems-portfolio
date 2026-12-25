@@ -120,7 +120,7 @@ was made before weighting what he has actually shipped:
   query-layer privacy boundary, Razorpay + Cal.com + n8n, deployed to Cloudflare
   Workers over a Tailscale tunnel to self-hosted Postgres. Next.js 16 / React 19 /
   Drizzle / Better-Auth.
-- **Mindset practice-management PWA** — a clinic's entire operational loop: offline
+- **Clinic staff app (practice-management PWA)** — a clinic's entire operational loop: offline
   PWA, session recording → transcription → AI clinical notes, HMAC-verified
   payments, a per-person capability system, 750+ clients across 11 therapists.
 
@@ -138,11 +138,11 @@ under it.
 
 ### Open follow-through from this reposition
 
-- [ ] Rebuild `heroProof` + the `projects` array around the Care Journey Platform and the Mindset
+- [ ] Rebuild `heroProof` + the `projects` array around the Care Journey Platform and the clinic
       platform once client confidentiality is cleared (see below).
 - [ ] Reconcile the rest of the page (capabilities blurbs, package framing, FAQ)
       so it stops reading as "automation freelancer for small service businesses."
-- [ ] Confidentiality: the Care Journey Platform is a branded product for a paying client; the Mindset
+- [ ] Confidentiality: the Care Journey Platform is a branded product for a paying client; the clinic
       platform holds real PHI. Public case studies describe architecture and
       capabilities only — no real client names, no live URLs/credentials, no
       screenshots of client records.
@@ -252,7 +252,7 @@ named workflow. That is the case for E over A.
 
 ### Original candidate notes (kept for the 60-day review)
 
-- **A — Wellness clinics/therapists/studios:** Mindset Wellness is exactly this;
+- **A — Wellness clinics/therapists/studios:** the clinic platform is exactly this;
   existing network; price-sensitive but real; projects came from this world;
   reachable via JustDial, Practo, Instagram, local groups.
 - **B — Small marketing/creative agencies:** resell your work at markup; existing

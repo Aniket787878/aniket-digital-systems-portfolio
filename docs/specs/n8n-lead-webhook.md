@@ -67,7 +67,7 @@ Create row with fields:
 Use credential `airtable_aniket` (Aniket will create in n8n; do not embed key).
 
 ### 4. Gmail — notify Aniket
-- To: `aniket@mindsetwellness.in`
+- To: the owner's alert inbox (set in n8n, not here)
 - Subject: `New lead: {{ $json.name }} — {{ $json.budget_band }}`
 - Body (plain text):
   ```

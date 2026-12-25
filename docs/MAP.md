@@ -28,7 +28,7 @@ flowchart LR
 | Product films, sound toggle | Live | `docs/films.md` |
 | Hosting | Vercel team `aniket-s1`, project `aniket-portfolio`, deploys from `main` | `docs/deploy.md` |
 | Deploy runbook | Current | `docs/deploy.md` |
-| Strategy, pricing, roadmap | Reference | `docs/system/02-service-catalog.md`, `docs/system/05-icp-positioning.md`, `docs/system/06-roadmap.md`, `docs/system/07-pricing-strategy.md` |
+| Strategy, pricing, roadmap | Reference | `docs/system/02-service-catalog.md`, `docs/system/05-icp-positioning.md`, `docs/system/06-roadmap.md` |
 
 ## Docs index
 
@@ -36,7 +36,7 @@ flowchart LR
 - [Service catalog and price bands](system/02-service-catalog.md)
 - [ICP and positioning](system/05-icp-positioning.md)
 - [Client landing engine](system/03-client-landing-engine.md) and [fulfillment system](system/04-fulfillment-system.md)
-- [Roadmap](system/06-roadmap.md) and [pricing strategy](system/07-pricing-strategy.md)
+- [Roadmap](system/06-roadmap.md)
 - [Stack layers](stack-layers.md), [films](films.md), [conventions](conventions.md), [design system](design-system.md), [deploy](deploy.md), [docs index](README.md)
 
 ## Open to-do list

@@ -39,8 +39,6 @@ The paid AI Roadmap Session is not the free 15-minute call every page offers.
 The free call is for deciding whether and where to start; the session is the
 paid piece of work that produces the written plan.
 
-Why these numbers, with sourced competitor prices: `07-pricing-strategy.md`.
-
 ## Pricing framing (for the site + calls)
 
 The site's closing band states one starting price per area, built from

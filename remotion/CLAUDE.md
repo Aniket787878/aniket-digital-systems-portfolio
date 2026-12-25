@@ -35,11 +35,8 @@ Hook or problem (3 to 5 s), context (5 to 10 s), demo of the feature (most of th
 - Music and voice mix: `python3 scripts/make-music.py` writes `remotion/audio/score-<film>.mp3` (generated bed + treated voice, ducked under speech). Its section marks are frame constants from each film; update them if a reveal, headfake or end card moves. Check with `python3 scripts/measure-audio.py`.
 - Never use copyrighted music. Use royalty-free or generated audio.
 
-## Brand (Mindset Wellness): fill in before first use
-- Colours: primary ___, secondary ___, background ___, accent sand #D4B896. Use the mindset-brand skill if available.
-- Fonts: ___ (Futura is the brand font; substitute Jost or Poppins if Futura is unavailable and say so).
-- Logo: save once to public/logo.png from https://mindsetwellness.in/wp-content/uploads/2025/06/Mindset-Original-Logo-1024x439.png (the server may block the download; if so, ask me to upload it).
-- Contact and address text must match the brand skill exactly. Do not retype from memory.
+## Brand
+- Brand colours, fonts and logo come from the brief for that film. Keep client brand details out of this public repo.
 - Remove legal and registration details from any public video.
 
 ## Technical
@@ -50,7 +47,7 @@ Hook or problem (3 to 5 s), context (5 to 10 s), demo of the feature (most of th
 - Do not install new packages without telling me why.
 
 ## Output and delivery
-- Name files descriptively: mindset-<topic>-<length>s-v<N>.mp4.
+- Name files descriptively: <brand>-<topic>-<length>s-v<N>.mp4.
 - After each preview, report in 3 lines: what changed, what to check, what is next.
 - Do not re-explain the plan or paste code in chat; give file paths.
 

@@ -288,7 +288,7 @@ are not a substitute for showing the software running.
 ### Project 01 is drawn from the real system
 
 The booking case study and its `booking` schematic were rewritten from the
-production system ("The Slot Engine", Mindset Wellness) rather than from an
+production system rather than from an
 approximation. Three things had been wrong and are worth not reintroducing:
 
 - **There is no room.** The old copy and the old drawing both showed a

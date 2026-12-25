@@ -1802,7 +1802,7 @@ export const toolbox = [
   internal-tool INR bands are unchanged from
   docs/system/02-service-catalog.md. The website, website + AI, roadmap and
   quick-win prices (both currencies) were confirmed by Aniket on
-  2026-10-01; reasoning in docs/system/07-pricing-strategy.md.
+  2026-10-01.
 */
 export const packages = [
   {

@@ -493,7 +493,7 @@ export default function ProjectDetailPage() {
             className="case-shot-media"
             src={banner}
             label="Screenshot"
-            alt={`Screenshot from ${title}`}
+            alt={film.note ? `A redrawn screen from ${title}, with made-up data` : `Screenshot from ${title}`}
           />
         </figure>
       )}

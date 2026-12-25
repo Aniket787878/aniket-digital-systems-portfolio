@@ -22,7 +22,7 @@ import { seo } from '../data.js'
    ground, a saffron stream of light in the first and last screens, and
    real work before any selling:
      1. StageHero: the claim, and a stage with one piece per type of work.
-     2. WorkGrid: the pieces marked `home` in src/work.js.
+     2. WorkGrid: the pieces listed in `HOME` in src/work.js.
      3. ServicesRow: the three areas and where each starts.
      4. Founder: who you deal with.
      5. How: four steps and the guarantee.

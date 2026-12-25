@@ -299,7 +299,7 @@ are the two data files; a new piece of work is one entry here.
 | `media` | `{ kind, src, alt, w, h, focus }` | `kind` is `image`, `video` (adds `poster`) or `compare` (adds `before`; `src` is the after). `focus` is a CSS `object-position` |
 | `to` | string | The page the tile opens |
 | `stage` | boolean | The piece the home stage shows for its type (one each) |
-| `home` | boolean | Also a tile in the home grid |
+| `HOME` (list, end of file) | ids | The home grid, in order. Never repeats a `stage` piece |
 
 Exports: `workTypes`, `work`, `activeTypes` (only types with something to show,
 so there is never an empty tab), `homeWork`, `stagePieces`.

@@ -5,7 +5,7 @@ import { COVER_V } from './data.js'
   The one list of work shown on the home stage, the home grid and /projects
   (docs/work/work-first/spec.md). Order here is the order on the page.
 
-  { id, type, title, status, live, media, to, home }
+  { id, type, title, status, live, media, to, stage }
     type    one of `workTypes`; a type with no item shows no tab anywhere,
             so there is never an empty "Reels" or "Photos" tab.
     status  the short truth label under the title. Always say when the
@@ -68,7 +68,7 @@ export const work = [
     id: 'shared-inbox',
     type: 'software',
     title: 'Shared Inbox CRM',
-    status: 'Working demo',
+    status: 'Working demo · made-up enquiries',
     live: false,
     media: image('/showcase/software/inbox-2048.webp', 'The shared inbox demo, with made-up enquiries from WhatsApp, email and the website.', 2048, 1280),
     to: '/projects/shared-inbox'
@@ -77,7 +77,7 @@ export const work = [
     id: 'consent-signer',
     type: 'software',
     title: 'Consent & Contract Signer',
-    status: 'Working demo',
+    status: 'Working demo · made-up clinic',
     live: false,
     media: image('/walkthroughs/consent-signer/02.png', 'The consent signer demo, starting from a ready template.', 2880, 1800),
     to: '/projects/consent-signer'

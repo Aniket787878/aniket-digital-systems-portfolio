@@ -1,0 +1,368 @@
+/* /projects. Loaded with the lazy page, so it lands after HomePage.css;
+   every class is prefixed wk-. No glow, no card chrome: pictures and two
+   lines of words. Saffron only on the selected tab (and the one button). */
+
+.wk-head .page-title {
+  margin-bottom: var(--space-3);
+}
+
+.wk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: var(--space-7) 0 var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.wk-tab {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font: 500 1rem/1 var(--font-sans);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.wk-tab:hover {
+  color: var(--ink);
+}
+
+.wk-tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.wk-tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.wk-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- rows ---------- */
+
+.wk-grid {
+  --wk-gap: 20px;
+  --wk-cap: 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* Equal heights: each tile's width follows its picture's own shape. The
+   cap stops a lone tile or a pair of tall ones from filling the screen. */
+.wk-line-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wk-gap);
+  max-width: calc(var(--sum) * 640px);
+}
+
+.wk-line-row > .wk-tile {
+  flex: var(--a) 1 0;
+  min-width: 0;
+}
+
+.wk-feature-row {
+  container-type: inline-size;
+}
+
+.wk-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wk-gap);
+  align-items: start;
+}
+
+.wk-big {
+  grid-column: 1 / -1;
+}
+
+.wk-stack {
+  display: contents;
+}
+
+.wk-mirrored .wk-big {
+  order: 1;
+}
+
+/* Wide screens: one big tile beside two small ones. The small column's
+   width is worked out so the two sides end level with no picture cropped:
+   big height = two small pictures + one caption + one gap. */
+@media (min-width: 1000px) {
+  .wk-feature {
+    --small: calc(
+      (100cqw - var(--wk-gap) - var(--ab) * (var(--wk-cap) + var(--wk-gap))) /
+        (1 + var(--ab) / var(--a1) + var(--ab) / var(--a2))
+    );
+    grid-template-columns: minmax(0, 1fr) var(--small);
+  }
+
+  .wk-mirrored {
+    grid-template-columns: var(--small) minmax(0, 1fr);
+  }
+
+  .wk-big,
+  .wk-mirrored .wk-big {
+    grid-column: auto;
+    order: 0;
+  }
+
+  .wk-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wk-gap);
+  }
+}
+
+@media (max-width: 760px) {
+  .wk-line-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+    max-width: none;
+  }
+
+  .wk-line-row > .wk-tile {
+    flex: none;
+  }
+
+  .wk-grid {
+    --wk-gap: var(--space-6);
+  }
+
+  .wk-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wk-mirrored .wk-big {
+    order: 0;
+  }
+}
+
+/* ---------- one tile ---------- */
+
+.wk-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 14px;
+}
+
+.wk-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.wk-media {
+  position: relative;
+  aspect-ratio: var(--a);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-3);
+}
+
+/* The edge is drawn over the picture, so dark covers still have a shape. */
+.wk-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.wk-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wk-link .wk-img {
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .wk-link:hover .wk-img {
+    transform: scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-link .wk-img,
+  .wk-link:hover .wk-img {
+    transition: none;
+    transform: none;
+  }
+}
+
+.wk-cap {
+  padding-top: 0.75rem;
+  min-height: var(--wk-cap);
+}
+
+.wk-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.wk-link:hover .wk-title,
+.wk-title-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wk-title-link {
+  display: inline-block;
+  min-height: 44px;
+  margin-bottom: -20px;
+  color: var(--ink);
+}
+
+.wk-status {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ---------- video ---------- */
+
+.wk-video {
+  background: #000;
+}
+
+.wk-media.is-playing .wk-video {
+  object-fit: contain;
+}
+
+.wk-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.wk-play-dot {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(10, 9, 8, 0.66);
+  color: #fff;
+}
+
+.wk-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* ---------- before / after ---------- */
+
+.wk-compare {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.wk-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.wk-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(10, 9, 8, 0.72);
+  color: #fff;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.wk-tag-before {
+  left: 0.75rem;
+}
+
+.wk-tag-after {
+  right: 0.75rem;
+}
+
+/* The slider is there for keys and screen readers; pointers are handled by
+   the whole picture, so tapping anywhere works on touch too. */
+.wk-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wk-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.wk-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(10, 9, 8, 0.55);
+}
+
+.wk-handle::after {
+  content: '\2194';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.wk-range:focus-visible ~ .wk-line .wk-handle {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.wk-close {
+  margin-top: var(--space-9);
+}
+
+/* Less air above the title, so work is on the first screen. */
+.page.wk-page {
+  padding-top: calc(var(--nav-h) + var(--space-7));
+}

@@ -1,0 +1,334 @@
+/* Case studies: picture first, the short version next, long lists folded.
+   Loaded with the lazy page, so it wins over the base and home sheets.
+   New classes are prefixed cs-; the overrides of case- classes are scoped
+   to .cs and take the saffron off everything but the main button. */
+
+.cs-head {
+  margin-top: var(--space-6);
+  max-width: var(--measure);
+}
+
+.cs-head .page-title {
+  margin-bottom: var(--space-2);
+}
+
+.cs-status {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ---------- the large picture ---------- */
+
+/* As wide as the page allows while the whole picture still fits the screen. */
+.cs-lead {
+  max-width: min(100%, calc(62vh * var(--a)));
+  margin-top: var(--space-6);
+}
+
+.cs-lead-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--a);
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-3);
+}
+
+.cs .case-video {
+  box-shadow: none;
+}
+
+.cs .case-video-trigger:hover .case-video-pill,
+.cs .case-video-trigger:focus-visible .case-video-pill {
+  background: #fff;
+  color: var(--ink-dark);
+}
+
+.cs .case-video-trigger:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* ---------- sections ---------- */
+
+.cs-section {
+  margin-top: var(--space-9);
+}
+
+.cs-read {
+  max-width: var(--measure);
+}
+
+.cs-h {
+  margin-bottom: var(--space-5);
+  font-size: var(--display-3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cs-glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-6) var(--space-8);
+  align-items: start;
+}
+
+.cs-highlights {
+  margin-top: var(--space-5);
+}
+
+.cs-meta-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.cs-meta-row dt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.cs-meta-row dd {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.cs-meta-row a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.cs-metric {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.cs-metric-n {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-metric-label {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cs-note {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- two more jobs ---------- */
+
+.cs-jobs {
+  list-style: none;
+  max-width: 56rem;
+  border-top: 1px solid var(--line);
+}
+
+.cs-job {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  gap: var(--space-5);
+  align-items: center;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-job img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
+.cs-job-text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cs-job-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cs-job:hover .cs-job-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-job:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.cs-job-line {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.cs-job-status,
+.cs-job-arrow {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .cs-job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .cs-job-arrow {
+    display: none;
+  }
+}
+
+/* ---------- folds ---------- */
+
+.cs-folds {
+  max-width: 56rem;
+  border-top: 1px solid var(--line);
+}
+
+.cs-fold {
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cs-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.cs-fold summary::after {
+  content: '+';
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.cs-fold[open] summary::after {
+  content: '\2212';
+}
+
+.cs-fold summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.cs-fold summary h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.cs-fold-body {
+  padding: var(--space-2) 0 var(--space-6);
+}
+
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.cs-chips li {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* ---------- saffron stays on the button ---------- */
+
+.cs .case-outcome li::before {
+  background: var(--muted);
+}
+
+.cs .case-step-index,
+.cs .case-stage-n,
+.cs .case-feature-role,
+.cs .case-flow-arrow,
+.cs .case-scroll-hint {
+  color: var(--muted);
+}
+
+/* The page takes the full band for the picture; everything that is read
+   stays in a narrower column. */
+.cs .case-banner-figure,
+.cs .case-flow-figure,
+.cs .case-shot,
+.cs .case-cta,
+.cs .case-nav {
+  max-width: 62rem;
+}
+
+/* A meta list on its own (no words beside it) stays a readable width. */
+.cs .cs-meta {
+  max-width: 44rem;
+}
+
+/* Titles inside a fold sit under the fold's own heading. */
+.cs-fold .case-feature-title,
+.cs-fold .case-decision-title,
+.cs-fold .case-stage-title {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+/* The film's captions are centred along the bottom, so the sound pill
+   sits in the corner, and shrinks with the frame on phones (the whole
+   frame is the button, the pill is only a label). */
+.cs .case-video-pill {
+  left: auto;
+  right: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+@media (max-width: 600px) {
+  .cs .case-video-pill {
+    bottom: 0.5rem;
+    min-height: 0;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Less air above the title, so the picture is on the first screen. */
+.page.cs {
+  padding-top: calc(var(--nav-h) + var(--space-6));
+}

@@ -1,6 +1,6 @@
 /*
-  Keyboard handling shared by the two tab widgets on the About page (the
-  stepper and the toolbox). WAI-ARIA tabs pattern with a roving tabindex:
+  Keyboard handling for a tab list (the "what happens next" stepper on
+  /contact). WAI-ARIA tabs pattern with a roving tabindex:
   only the selected tab is in the Tab order, the arrow keys move between
   tabs (and select them, "automatic activation"), Home and End jump to the
   ends. Returns true when it handled the key.

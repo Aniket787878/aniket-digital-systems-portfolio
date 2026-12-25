@@ -55,6 +55,7 @@ export const DEMO_STORIES = {
   },
   'lead-research': {
     name: 'Lead Research',
+    tag: 'Working demo · made-up firms', // its screens are redrawn with made-up companies
     stakes: 'Hours lost hunting for *contacts.*',
     question: 'What if the research did *itself?*',
     headfake: 'It never guesses. *Ever.*',

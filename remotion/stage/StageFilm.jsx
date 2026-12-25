@@ -155,7 +155,7 @@ export function StageFilm({ slug }) {
       <div style={{ position: 'absolute', top: 50, left: 60, zIndex: 50, opacity: 1 - tween(endF, 0, 10) }}>
         <Wordmark size={34} />
       </div>
-      <MonoTag text={TAG[story.kind]} />
+      <MonoTag text={story.tag ?? TAG[story.kind]} />
       <Soundtrack cues={stageFilmCues(slug)} voice={slug} />
     </AbsoluteFill>
   )

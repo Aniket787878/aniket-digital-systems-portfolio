@@ -29,7 +29,7 @@ export default function FlowWindow({ t }) {
         </span>
         <span className="sh-wtitle">
           <span className="stage-dot sh-live" aria-hidden="true" />
-          Front desk &middot; live flow
+          Front desk &middot; test run
         </span>
         <span className="sh-tag">Recorded test run &middot; made-up physio clinic</span>
       </div>

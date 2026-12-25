@@ -1,3 +1,5 @@
+import { billTracker } from './bill-tracker.js'
+
 /* ------------------------------------------------------------------
    REAL SCREENSHOTS — still the largest gap on this site.
 
@@ -393,7 +395,7 @@ export const brand = {
     ['Every follow-up ', 'sent', '.']
   ],
   lede: 'By AI, checked by a person, on accounts you own. For clinics, studios, coaching and agencies with 2 to 30 staff.',
-  methodTitle: ['How it works.', 'The way it really went for our first clients.'],
+  methodTitle: ['How it works.', 'The same four steps every time.'],
   method: [
     { index: '01', title: 'Map', text: 'One working session. We walk your day from the first message to the last invoice and write down where time and money leak.' },
     { index: '02', title: 'Build', text: 'The whole flow, not one tool. Bookings, replies, reminders, notes and invoices in one system. Live by a date in writing.' },
@@ -816,7 +818,7 @@ export const projects = [
     tagline: 'The system an eleven-therapist clinic runs its whole day on: client records, bookings and an AI that writes up session notes.',
     year: '2025–26',
     summary:
-      'Three apps working as one for a mental-health clinic with many therapists: the staff app the team runs its day on (tasks, client records, bookings, consent forms), the online forms clients fill in, and a companion app for clients. Each installs like a normal app, sends notifications, and keeps client records on a private server the public can never reach.',
+      'Three apps working as one for a mental-health clinic with many therapists: the staff app the team runs its day on (tasks, client records, bookings, consent forms), the online forms clients fill in, and a companion app for clients. Each installs like a normal app, sends notifications, and keeps client records on a private server that checks every request.',
     metrics: [
       { n: '1,200+', label: 'client records managed day to day' },
       { n: '11', label: 'therapists on one system' },
@@ -878,15 +880,11 @@ export const projects = [
     decisions: [
       {
         title: 'The AI is checked, never blindly trusted',
-        text: 'Both the transcript and the note are checked before anyone sees them. Once the AI tried to write a heart-health report for a patient who did not exist; the checks caught it, and no therapist ever saw it.'
+        text: 'Both the transcript and the note are checked before anyone sees them. If something does not read as a proper note, it is rejected and the therapist is told.'
       },
       {
         title: 'The riskiest feature is deliberately not built yet',
         text: 'The client app has no AI chat coach yet, on purpose. A chatbot talking to someone in a moment of crisis needs crisis detection in front of every reply, wording reviewed by a clinician, and a clear answer to who responds when someone reaches out at 2am. Until then, the Help button links to live 24/7 support meetings.'
-      },
-      {
-        title: 'Built to cost almost nothing to run',
-        text: 'The whole system fits inside free hosting plans. New features are added to what already exists instead of adding new paid pieces, so the clinic is not paying a monthly bill for its software.'
       },
       {
         title: 'Client records never sit on a phone or laptop',
@@ -1032,6 +1030,7 @@ export const projects = [
     outcomeNote:
       'Module, session, step and check-point counts are real counts from the build. Everything else describes how the platform is designed: a fair picture, not a measured result.'
   },
+  billTracker,
   {
     index: '03',
     slug: 'consent-signer',
@@ -2096,7 +2095,7 @@ export const services = [
     /* The service door's picture (components/ServiceDoor.jsx), rendered from
        scripts/covers/service-software.html. */
     cover: { src: `/covers/service-software.png${COVER_V}`, alt: 'Illustration of how it works: three spreadsheets, WhatsApp threads and paper forms become one system with clients, bookings and payments in one place.' },
-    proofHead: ['Two platforms in real use.', 'Three working tools, plus demo screens.'],
+    proofHead: ['One platform in daily use.', 'One in pre-launch, plus working tools.'],
     proof: [
       {
         slug: 'therapist-pwa',
@@ -2330,7 +2329,7 @@ export const faq = [
   },
   {
     q: 'Is client data safe?',
-    a: 'Client records stay on your own accounts, and each person only sees what they are allowed to see: the lock is real, not just a hidden button. The clinic system on this site keeps its client records on a private server the public can never reach.'
+    a: 'Client records stay on your own accounts, and each person only sees what they are allowed to see: the lock is real, not just a hidden button. The clinic system on this site keeps its client records on a private server that checks every request.'
   }
 ]
 

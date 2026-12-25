@@ -102,7 +102,7 @@ export default function Nav() {
           <NavLink to="/websites">Websites</NavLink>
           <NavLink to="/software">Software</NavLink>
           <NavLink to="/ai">AI</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/projects">Work</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </nav>
@@ -155,7 +155,7 @@ export default function Nav() {
           <NavLink to="/websites">Websites</NavLink>
           <NavLink to="/software">Software</NavLink>
           <NavLink to="/ai">AI</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/projects">Work</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           {/* Room to breathe here: "Get started" first, then the call

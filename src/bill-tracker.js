@@ -5,6 +5,7 @@
 export const billTracker = {
   index: '03',
   slug: 'bill-tracker',
+  inUse: true,
   title: 'Bill Tracker',
   subtitle: 'Forwarded bills, read and totalled',
   tagline: 'Forward a bill by email. Its details are read, and it joins the month’s total.',

@@ -1,19 +1,12 @@
 import { Link } from 'react-router-dom'
 import { m } from 'motion/react'
-import { activeTypes, homeWork } from '../../work.js'
+import { homeWork, stagePieces } from '../../work.js'
 import { reveal } from '../../motion/variants.js'
 
-/* One row from src/work.js: one piece of each type first, so a new type
-   shows up here by itself, then filled in list order. Three pieces, or
-   four once there are four types. */
-function pick() {
-  const firsts = activeTypes.map((t) => homeWork.find((w) => w.type === t.id)).filter(Boolean)
-  const count = Math.min(4, Math.max(3, firsts.length))
-  const chosen = new Set([...firsts, ...homeWork.filter((w) => !firsts.includes(w))].slice(0, count))
-  return homeWork.filter((w) => chosen.has(w))
-}
-
-const PIECES = pick()
+/* One row from src/work.js: the stage piece of each type first, so a new
+   type shows up here by itself, then filled from the home grid. Three
+   pieces, or four once there are four types. */
+const PIECES = [...new Set([...stagePieces, ...homeWork])].slice(0, Math.min(4, Math.max(3, stagePieces.length)))
 
 export default function Work() {
   return (

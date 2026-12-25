@@ -141,6 +141,7 @@ export default function ProjectDetailPage() {
   const decisions = Array.isArray(project.decisions)
     ? project.decisions.filter((d) => d && d.title)
     : []
+  const screens = Array.isArray(project.screens) ? project.screens.filter((s) => s && s.src) : []
   const availability = toText(site && site.availability)
 
   const area = areaOf(project.slug)
@@ -188,7 +189,9 @@ export default function ProjectDetailPage() {
             }
           />
           <figcaption className="case-caption">
-            {film.kind === 'real'
+            {film.note
+              ? film.note
+              : film.kind === 'real'
               ? 'A walkthrough of the working app. Every screen is real; only the framing, zoom and captions are added.'
               : 'A drawing of the real flow. The real screens hold private client records, so they are drawn rather than shown.'}
           </figcaption>
@@ -290,6 +293,22 @@ export default function ProjectDetailPage() {
         </section>
       )}
 
+      {screens.length > 0 && (
+        <section className="cs-section" aria-labelledby="cs-screens-title">
+          <h2 className="cs-h" id="cs-screens-title">More screens</h2>
+          <ul className="cs-screens">
+            {screens.map((s) => (
+              <li key={s.src}>
+                <figure>
+                  <img src={s.src} alt={s.alt} width="2880" height="1800" loading="lazy" />
+                  <figcaption className="case-caption">{s.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {steps.length > 0 ? (
         <section className="cs-section" aria-labelledby="cs-steps-title">
           <h2 className="cs-h" id="cs-steps-title">Step by step</h2>
@@ -297,6 +316,7 @@ export default function ProjectDetailPage() {
         </section>
       ) : (
         !film &&
+        screens.length === 0 &&
         flow.length >= 2 && (
           <figure className="case-flow-figure cs-section">
             <AnimatedFlow stages={flow} />
@@ -363,7 +383,8 @@ export default function ProjectDetailPage() {
               <li key={i}>{item}</li>
             ))}
           </ul>
-          {outcomeNote && <p className="cs-note">{outcomeNote}</p>}
+          {/* Already said under the numbers, when there are numbers. */}
+          {outcomeNote && metrics.length === 0 && <p className="cs-note">{outcomeNote}</p>}
         </section>
       )}
 

@@ -18,11 +18,15 @@
   color: var(--muted);
 }
 
+/* Pictures, facts, folds and the closing band all end on the same right edge. */
+.cs {
+  --cs-w: 62rem;
+}
+
 /* ---------- the large picture ---------- */
 
-/* As wide as the page allows while the whole picture still fits the screen. */
 .cs-lead {
-  max-width: min(100%, calc(62vh * var(--a)));
+  max-width: var(--cs-w);
   margin-top: var(--space-6);
 }
 
@@ -72,6 +76,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: var(--space-6) var(--space-8);
   align-items: start;
+  max-width: var(--cs-w);
 }
 
 .cs-highlights {
@@ -106,6 +111,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--space-5);
+  max-width: var(--cs-w);
   margin-top: var(--space-7);
 }
 
@@ -139,11 +145,29 @@
   color: var(--muted);
 }
 
+/* ---------- more screens ---------- */
+
+.cs-screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-5);
+  max-width: var(--cs-w);
+  list-style: none;
+}
+
+.cs-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
 /* ---------- two more jobs ---------- */
 
 .cs-jobs {
   list-style: none;
-  max-width: 56rem;
+  max-width: var(--cs-w);
   border-top: 1px solid var(--line);
 }
 
@@ -211,7 +235,7 @@
 /* ---------- folds ---------- */
 
 .cs-folds {
-  max-width: 56rem;
+  max-width: var(--cs-w);
   border-top: 1px solid var(--line);
 }
 
@@ -295,7 +319,7 @@
 .cs .case-shot,
 .cs .case-cta,
 .cs .case-nav {
-  max-width: 62rem;
+  max-width: var(--cs-w);
 }
 
 /* A meta list on its own (no words beside it) stays a readable width. */
@@ -326,6 +350,12 @@
     padding: 0.3rem 0.6rem;
     font-size: 0.6875rem;
   }
+}
+
+.cs .back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* Less air above the title, so the picture is on the first screen. */

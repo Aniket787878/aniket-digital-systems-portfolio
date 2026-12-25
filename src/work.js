@@ -1,4 +1,5 @@
 import { concepts } from './concepts/registry.js'
+import { COVER_V } from './data.js'
 
 /*
   The one list of work shown on the home stage, the home grid and /projects
@@ -15,7 +16,9 @@ import { concepts } from './concepts/registry.js'
             `focus` is a CSS object-position.
     to      the page the tile opens.
     stage   true: the piece the home stage shows for its type (one each).
-    home    true: also a tile in the home grid.
+
+  The home grid is `HOME` at the end of this file. It never repeats a
+  stage piece: the stage sits right above it.
 
   Never add another person's work, name, face or screens to this public
   repo before they have agreed to it in writing. Hiding it is not enough:
@@ -38,8 +41,7 @@ const conceptWork = concepts.map((c) => ({
   live: false,
   media: image(`/showcase/websites/${c.slug}-hero.webp`, `The home page of ${c.name}, a concept website for a made-up business.`, 1440, 900),
   to: `/concepts/${c.slug}`,
-  stage: c.slug === 'aura',
-  home: c.slug === 'aura' || c.slug === 'kinetic'
+  stage: c.slug === 'ekam'
 }))
 
 export const work = [
@@ -49,9 +51,8 @@ export const work = [
     title: 'Clinic Staff App',
     status: 'In daily use · illustrated',
     live: true,
-    media: image('/covers/therapist-pwa.png', 'Illustration with no client data: a recorded session becomes a draft note, and the therapist approves it.', 1600, 900, '50% 50%'),
-    to: '/projects/therapist-pwa',
-    home: true
+    media: image(`/covers/therapist-pwa.png${COVER_V}`, 'Illustration with no client data: a recorded session becomes a draft note, and the therapist approves it.', 1600, 900, '50% 50%'),
+    to: '/projects/therapist-pwa'
   },
   {
     id: 'bill-tracker',
@@ -61,8 +62,7 @@ export const work = [
     live: true,
     media: image('/work/bill-tracker.webp', 'The bill tracker dashboard, filled with made-up bills.', 1440, 900),
     to: '/projects/bill-tracker',
-    stage: true,
-    home: true
+    stage: true
   },
   {
     id: 'shared-inbox',
@@ -71,8 +71,7 @@ export const work = [
     status: 'Working demo',
     live: false,
     media: image('/showcase/software/inbox-2048.webp', 'The shared inbox demo, with made-up enquiries from WhatsApp, email and the website.', 2048, 1280),
-    to: '/projects/shared-inbox',
-    home: true
+    to: '/projects/shared-inbox'
   },
   {
     id: 'consent-signer',
@@ -89,7 +88,7 @@ export const work = [
     title: 'AI Front Desk',
     status: 'Working demo · made-up clinic',
     live: false,
-    media: image('/covers/appointment-desk.png', 'A patient asks for an appointment in the chat and the assistant books it.', 1600, 900, '50% 50%'),
+    media: image(`/covers/appointment-desk.png${COVER_V}`, 'A patient asks for an appointment in the chat and the assistant books it.', 1600, 900, '50% 50%'),
     to: '/projects/appointment-desk'
   },
   {
@@ -98,7 +97,7 @@ export const work = [
     title: 'Care Journey Platform',
     status: 'Pre-launch · illustrated',
     live: false,
-    media: image('/covers/care-journey.png', 'Illustration with no client data: nobody pays until a clinician says yes.', 1600, 900, '50% 50%'),
+    media: image(`/covers/care-journey.png${COVER_V}`, 'Illustration with no client data: nobody pays until a clinician says yes.', 1600, 900, '50% 50%'),
     to: '/projects/care-journey'
   },
   {
@@ -107,7 +106,7 @@ export const work = [
     title: 'Lead Research Tool',
     status: 'Working demo · made-up firms',
     live: false,
-    media: image('/covers/lead-research.png', 'Paste a website and get a scored lead.', 1600, 900, '50% 50%'),
+    media: image(`/covers/lead-research.png${COVER_V}`, 'Paste a website and get a scored lead.', 1600, 900, '50% 50%'),
     to: '/projects/lead-research'
   },
   ...conceptWork
@@ -115,5 +114,6 @@ export const work = [
 
 /* Only the types that have something to show, in tab order. */
 export const activeTypes = workTypes.filter((t) => work.some((w) => w.type === t.id))
-export const homeWork = work.filter((w) => w.home)
+const HOME = ['therapist-pwa', 'aura', 'shared-inbox', 'kinetic', 'meridian']
+export const homeWork = HOME.map((id) => work.find((w) => w.id === id)).filter(Boolean)
 export const stagePieces = activeTypes.map((t) => work.find((w) => w.type === t.id && w.stage) || work.find((w) => w.type === t.id))

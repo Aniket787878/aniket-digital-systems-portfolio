@@ -79,12 +79,22 @@
 }
 
 .wf-tile-media {
+  position: relative;
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 14px;
   background: var(--night-2);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* Drawn over the picture, so a dark screen still has an edge. */
+.wf-tile-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .wf-tile-media img {
@@ -154,7 +164,7 @@
   .wf-grid > .wf-grid-two .wf-tile-media,
   .wf-grid > .wf-grid-one .wf-tile-media {
     aspect-ratio: auto;
-    height: clamp(16rem, 29vw, 27rem);
+    height: clamp(16rem, 29vw, 24.25rem);
   }
 }
 

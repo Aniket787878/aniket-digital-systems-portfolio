@@ -1,12 +1,11 @@
 import StageHero from './home/stage/StageHero.jsx'
-import Stakes from './home/stage/Stakes.jsx'
-import StageWork from './home/stage/StageWork.jsx'
+import WorkGrid from './home/stage/WorkGrid.jsx'
 import Testimonials from './home/Testimonials.jsx'
-import Doors from './home/stage/Doors.jsx'
-import HowLoop from './home/stage/HowLoop.jsx'
+import ServicesRow from './home/stage/ServicesRow.jsx'
+import Founder from './home/stage/Founder.jsx'
+import How from './home/stage/How.jsx'
 import Questions from './home/stage/Questions.jsx'
 import Close from './home/stage/Close.jsx'
-import Ribbon from './home/stage/ribbon/Ribbon.jsx'
 
 /* The page's stylesheet stays a single file, imported once, here.
 
@@ -19,29 +18,27 @@ import './HomePage.css'
 import { useDocumentTitle } from '../useDocumentTitle.js'
 import { seo } from '../data.js'
 
-/* The home page on the Stage ground (docs/ideas/relay-direction.md): one
-   near-black ground, a saffron stream of light, and the story loop (stakes,
-   big question, headfake, rehook) cascading down the page:
-     1. StageHero + Stakes: the problem, the question, "fewer steps, not
-        more software", rehooking into the work.
-     2. StageWork: the real projects, each one rehooking into the next.
-     3. Doors: the three service areas and their prices.
-     4. HowLoop: the glowing infinity loop of how the work runs, rehooking
-        into the call.
-   Testimonials renders only once a real quote exists. The old Dusk bands
-   (Hero, Statement, Work, Services, Tour, Connect, Process) are unused here;
-   Faq and Cta are still used by the service pages. */
+/* The home page, work first (docs/work/work-first/spec.md): one near-black
+   ground, a saffron stream of light in the first and last screens, and
+   real work before any selling:
+     1. StageHero: the claim, and a stage with one piece per type of work.
+     2. WorkGrid: the pieces marked `home` in src/work.js.
+     3. ServicesRow: the three areas and where each starts.
+     4. Founder: who you deal with.
+     5. How: four steps and the guarantee.
+     6. Questions: cost, time, ownership, data.
+     7. Close: the ask.
+   Testimonials renders only once a real quote exists. */
 export default function HomePage() {
   useDocumentTitle(seo.title)
   return (
-    <div className="home home-stage">
-      <Ribbon />
+    <div className="home wf-home">
       <StageHero />
-      <Stakes />
-      <StageWork />
+      <WorkGrid />
       <Testimonials />
-      <Doors />
-      <HowLoop />
+      <ServicesRow />
+      <Founder />
+      <How />
       <Questions />
       <Close />
     </div>

@@ -1,7 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion'
 import { Ground, Wordmark, MonoTag, useStageFonts } from './kit.jsx'
 import { CaptureAct } from './CaptureAct.jsx'
-import { TAG, demoSteps } from './stories.js'
+import { TAG, DEMO_STORIES, demoSteps } from './stories.js'
 import { CAPTURE_LAYOUT } from './StageFilm.jsx'
 
 /* Same stage as the film, with the words a size up: this plays as a card,
@@ -31,7 +31,7 @@ export function StageFramed({ slug }) {
       <div style={{ position: 'absolute', top: 50, left: 60, zIndex: 50 }}>
         <Wordmark size={40} />
       </div>
-      <MonoTag text={TAG.real} size={24} />
+      <MonoTag text={DEMO_STORIES[slug].tag ?? TAG.real} size={24} />
     </AbsoluteFill>
   )
 }

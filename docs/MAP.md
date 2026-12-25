@@ -13,7 +13,8 @@ flowchart LR
   N --> R[09:30 IST reminder for leads unanswered 24h]
   R2[remotion/ films] -->|scripts/render-videos.sh| P[public/videos]
   P --> S
-  D[src/data.js: every string and number] --> S
+  D[src/data.js: copy, prices, case studies] --> S
+  W[src/work.js: the one list of work] --> S
 ```
 
 ## Status board
@@ -21,6 +22,7 @@ flowchart LR
 | Area | State | Where to read |
 |---|---|---|
 | Site, three service pages, Dusk design | Live | `docs/design-system.md`, `docs/system/01-website-map.md` |
+| Work-first redesign: real work on the first screen (home, `/projects`, `/about`), one work list in `src/work.js`, "One light" look | In build on `feat/work-first`, not merged | `docs/work/work-first/spec.md`, `docs/system/01-website-map.md` |
 | Contact form + lead intake | Live (n8n) | `n8n/README.md`, `docs/specs/n8n-lead-webhook.md` |
 | Start flows + AI check funnel | Live | `docs/system/01-website-map.md`, `n8n/UPGRADE-2026-10.md` |
 | AI brand under /ai: slice 1 (brand hero, four-step method, own-it band, nav label from `brand.name`) | Live (PR #81) | `docs/work/ai-brand/spec.md`, `docs/system/01-website-map.md` |
@@ -60,9 +62,9 @@ free call" first) · Vercel Web Analytics switched
 on in the project dashboard (the script tag is already in production builds;
 custom events need a plan that includes them) ·
 a `Service` column in the "Portfolio leads" sheet (the form now sends `service`;
-the live n8n workflow needs the column before it can file it) · case-study numbers · testimonial · CV PDF
-and a real headshot (the `/about` page now exists and renders labelled slots for
-both) · real screenshots.
+the live n8n workflow needs the column before it can file it) · case-study numbers · testimonial · CV PDF,
+his story and a LinkedIn link (`founder.cv`, `founder.story`, `social`; `/about`
+shows each once set) · real screenshots.
 
 **Funnel (2026-10-09, start flows).** The primary button is "Get started"
 to `/start` (website, software or AI); each service page uses its own free

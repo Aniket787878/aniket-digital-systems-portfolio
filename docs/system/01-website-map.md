@@ -6,7 +6,8 @@
 - Repo layout
 - Routes
 - Data source
-- Home page composition
+- The work list (`src/work.js`)
+- Home page
 - Layout contract
 - Gap list
 - What genuinely REMAINS
@@ -16,6 +17,9 @@
 **Code state verified: 2026-08-27.** Every claim below was re-checked against the
 working tree on that date; the *In flight* items from the 2026-08-25 pass have been
 resolved to Done or restated with what is actually in the code.
+
+The `/`, `/projects` and `/about` rows, the work list and the home page section
+follow the work-first spec, `docs/work/work-first/spec.md` (2026-12-25).
 
 **The site is live.** It deploys to Vercel from `main` on every push — see
 *Deploy* below. What remains is content and a domain, not engineering.
@@ -28,25 +32,9 @@ Status vocabulary used below:
 ## Stack
 
 - React 18 + Vite 5, React Router 6
-- Fonts: Inter + Archivo (fontsource)
+- Fonts: Inter, plus Instrument Serif italic for one accent word (fontsource)
 - No backend yet
 - Deploy: **Vercel**, live, GitHub integration connected. Custom domain still pending.
-
-**The hero shader is raw WebGL 1 — there is no three.js and no 3D library.**
-`src/components/HeroCanvas.jsx` is one fullscreen fragment shader (~300 lines,
-zero new dependencies). Do not add a library to change it; edit the GLSL. Two
-things in there are load-bearing and look like mistakes if you do not know why:
-
-- Cleanup deliberately does **not** call `WEBGL_lose_context.loseContext()`.
-  Losing the context is permanent for that canvas, and a later `getContext()`
-  hands back the same dead one — which silently kills the shader under
-  StrictMode's double-mount in dev, and on any real remount (navigate off home
-  and back).
-- `resize()` re-sends the viewport and `u_res` **unconditionally**. A remount
-  links a new program whose uniforms all start at zero, so skipping the update
-  when the size happens to be unchanged leaves `u_res` at `(0,0)`, divides
-  `gl_FragCoord` by zero, and flattens the whole field to the darkest stop of
-  the ramp. It still renders — just wrong — so it does not read as an error.
 
 ## Repo layout
 
@@ -67,7 +55,7 @@ misspelled `Refrence files/` (now `docs/reference/folioblox.html`).
 
 | Path | File | Status | Notes |
 |------|------|--------|-------|
-| `/` | `src/pages/HomePage.jsx` + `src/pages/home/` | Done | `HomePage.jsx` is composition only; one file per band — see *Home page composition* below |
+| `/` | `src/pages/HomePage.jsx` + `src/pages/home/stage/` | Work first | Real work on the first screen: see *Home page* below |
 | `/ai-check` | `src/pages/AiCheckPage.jsx` + `src/pages/aicheck/rules.js` | Done (2026-10-09) | The free AI check, step 1 of the path (`funnelPath` in `data.js`): six questions (`aiCheck` in `data.js`) and a contact step, then an instant result worked out in the browser (top three jobs, rough hours labelled an estimate) and the AI Roadmap as step 2. Answers go to `/api/lead` with the contact form's fields (`service: 'ai'`, answers in `workflow_broken`, `source: 'ai-check · <referrer>'`), so the n8n intake needs no change. Since 2026-10-09 (start flows) the AI step 1: `/ai`'s primary buttons and the AI choice on `/start` point here; `/start/ai` redirects here. Shares its question engine with the plans (`src/pages/flow/Steps.jsx`) On branch `feat/ai-brand-2` (AI brand slice 2, 2026-10-25, not merged) it is the **free enquiry leak check**: title, pill, stakes and intro come from `aiCheck` (`docTitle`, `pill`, `stakes`, `title[3]`, `intro`); a seventh question `report` ("Want a one-page leak report in 48 hours?", Yes / Not now) sits before the contact step; the lead's `source` is `ai-brand-check · <referrer>` and `workflow_broken` ends with `Wants 48h leak report: yes|no` (no n8n change); after a yes the result shows `aiCheck.report.line` with a WhatsApp button (else a link to `/contact`). `startChoices` labels the AI choice "Free enquiry leak check" |
 | `/start` | `src/pages/start/StartPage.jsx` | Done (2026-10-09) | "What do you want to build?" Three equal choices (Websites, Software, AI; line and price are each area's `promise` and `from`), to `/start/website`, `/start/software` or `/ai-check` (`startChoices` in `data.js`). Quiet links: "Not sure which? Start with the free AI check" and "Prefer to just talk?" (booking, else WhatsApp, else /contact). The nav's and home hero's "Get started" land here. Event `start_choose { choice }` |
 | `/start/website`, `/start/software` | `src/pages/start/FlowPage.jsx` + `src/pages/start/rules.js` | Done (2026-10-09) | The free website plan and free software plan: the AI check's engine and look, questions in `startFlows` in `data.js` (budget step uses `budgetBands` in the visitor's currency), then a contact step and an instant result: the suggested package from `packages` with its real price and timeline (website: Business Website, or Website + AI Assistant when the AI assistant is ticked; software: Internal Tool / Dashboard, or Custom Platform when clients log in and 3+ must-haves, or 4+ must-haves), what it covers for their answers (website) or the first three screens (software), honest notes (more than 5 pages, budget under the starting price) and "a starting point, not a quote". Then the area's `PathStrip` and book a call / WhatsApp. Lead: `/api/lead`, same fields as the contact form, `service: 'websites' | 'software'`, `budget_band` as picked, answers in `workflow_broken`, `source: 'start-website · <referrer>'` / `'start-software · …'`. Events `flow_start`, `flow_submit { service }` |
@@ -76,9 +64,10 @@ misspelled `Refrence files/` (now `docs/reference/folioblox.html`).
 | `/ai/for/:vertical` | `src/pages/ai/VerticalPage.jsx` | Live 2026-10-25 (PR #83) | One template for `clinics`, `studios`, `coaching`, `agencies` (`brand.verticals`): hero, "Where it leaks" (3 lines in the owner's words), "What we hand to AI first" (4 jobs), "See it working" (one labelled demo card), the `/ai` `Method` band, the home `Faq` band with 2 questions, the free check + call. Any other `:vertical` renders the 404 page |
 | `/ai/pricing` | `src/pages/ai/PricingPage.jsx` | Live 2026-10-25 (PR #83) | The four `packages` with `lane: 'ai'` as `PriceCard`s with the `CurrencyToggle`, the `CarePlanCard` plus `brand.pricingExtras.care`, "What runs it each month" and "Handover pack, included", the 50/50 terms, the `/ai` `OwnIt` band (closes on `site.guarantee`), `services[ai].faq`, the free check. The one page outside the result screens that shows package and Care Plan prices, on purpose (spec) |
 | `/ai/every-enquiry` | `src/pages/ai/LandingPage.jsx` + `src/pages/ai/ProofNote.jsx` | Live 2026-10-25 (PR #83) | The ads and outreach landing (`brand.landing`): the 10:40 pm hook, the free check as primary with WhatsApp second, the `Method` band, "The person who checks" (photo slot empty and labelled), the sample weekly proof note (`brand.proofNote`, dummy data, labelled Sample), the "from" price read from the Roadmap in `packages`, the privacy line. Not in the nav or the `/ai` strip |
-| `/projects` | `src/pages/ProjectsPage.jsx` | Done | Reads `src/data.js`. Eight projects since 2026-09-30: the three n8n assistants (06 to 08) show a cropped still until they have films |
+| `/projects` | `src/pages/ProjectsPage.jsx` (parts in `src/pages/projects/`) | Work first | Every tile in `src/work.js`, filtered by type tabs (`activeTypes`); every tile opens its page. Retired demos have no tile but still open by URL |
+| `/concepts/:slug` | `src/concepts/ConceptPage.jsx` | Done | The concept websites for made-up businesses (`src/concepts/registry.js`); each is also a tile in the work list |
 | `/projects/:slug` | `src/pages/ProjectDetailPage.jsx` | Done | Renders `problem`, `system`, `outcome` and `outcomeNote`. A project with a `stills` entry and no film gets the step-through gallery (`components/Walkthrough.jsx`) in the film's place, and its `credit` as a "Built on" row |
-| `/about` | `src/pages/AboutPage.jsx` | Done | The identity layer that puts a real person behind the work (see `docs/research/06`; the solo framing there was superseded 2026-09-27). Composition only, bands in `src/pages/about/`: portrait hero (dusk monogram card until `founder.photo` is set), a five-step stepper (`founder.steps`; pinned and scroll-driven from 768px, a stacked list on phones and under reduced motion), the toolbox grouped by outcome (`toolbox`), the five project films in the site's dialog player, then the home closing CTA. Story renders only once `founder.story` is written |
+| `/about` | `src/pages/AboutPage.jsx` + `src/pages/about/` | Work first | The person behind the work. Portrait and first screen; then `founder.story`, a CV button (optional `founder.cv`) and LinkedIn (`social`), each only when set; three steps (`founder.steps`, `site.guarantee`); one row of three or four pieces from `homeWork`; the home closing `Cta` |
 | `/contact` | `src/pages/ContactPage.jsx` | Done | Three bands (`src/pages/contact/`): dusk header with the ways to reach me, the `ContactForm.jsx` card on paper, a "what happens next" stepper on night. `?service=websites|software|ai` preselects the form's "What do you need?" option; `#write` lands on the form (`ScrollToTop` honours the hash on forward navigation) |
 | `*` | `src/pages/NotFoundPage.jsx` | Done | Real 404 with a CTA, wired to `path="*"` in `App.jsx` |
 
@@ -93,11 +82,6 @@ offset from an in-memory map keyed on `location.key`. It must stay in memory —
 persisting it would restore a stale offset onto an unrelated page after a
 reload, since every freshly loaded document keys its first entry `default`.
 
-The `/about` route now **exists** (added 2026-09-11) as the identity layer that
-puts a real person behind the work. It is content-complete from what the site already
-backs; a CV PDF and a real headshot remain blocked on Aniket, but neither blocks
-the page — it renders labelled slots in their place.
-
 **Correction:** this table previously said `/contact` was *"Skeleton — mailto only —
 no form, no capture, no notify."* That is **false and has been removed.**
 `src/components/ContactForm.jsx` is fully built: controlled fields, `POST` to
@@ -107,9 +91,8 @@ configured, not the mechanism.
 
 ## Data source
 
-`src/data.js` — 8 projects. Email is a **placeholder** (`hello@aniketbuilds.com`,
-carries a TODO to confirm the domain). Never hardcode an email in a component —
-always import `site.email`.
+`src/data.js` holds the copy, prices and case studies; `src/work.js` (below) is
+the list of work. Never hardcode an email in a component: import `site.email`.
 
 ### `site`
 
@@ -152,10 +135,9 @@ always import `site.email`.
 | `capabilities` | `{ index, title, blurb, items[] }[]` | One consumer now: the Capabilities band (2b), which renders all four fields. The hero used to repeat `index` + `title` as a numbered range; that duplicated 2b word for word and cost the hero 179px it did not have, so it is gone |
 | `services` | `{ slug, path, name, formLabel, example, icon, docTitle, title[2], sub, promise, points[3], from, media, proofHead[2], proof[], faq[] }[]` | The three service areas (2026-09-30). Drives the three service pages, the home Services band's doors, the closing band's price anchor and the contact form's "What do you need?" options. `proof` entries are project slugs or `{ key, title, subtitle, note, image, badge, to, cta }` for proof that is not a project (this site, its form) |
 | `brand` | `{ name, sayIt, meaning, line, headline[3][3], lede, methodTitle[2], method[4]{ index, title, text }, ownIt{ title, points[4] }, checkLabel, tryPage{ docTitle, description, pill, title[3], lede, groups[2]{ kind, head, note, slugs[] }, closeTitle[3], closeLede }, tryIntro{ [slug]: line }, verticals[4]{ slug, link, who, docTitle, description, title[3], lede, leaks[3], jobs[4]{ title, text }, demo, faq[2]{ q, a } }, verticalPage{ leaksHead[2], jobsHead[2], demoHead[2], faqHead[2], closeTitle[3], closeLede }, pricingExtras{ docTitle, description, pill, title[3], lede, pricesHead[2], care, running{ title, text, items[] }, handover{ title, text, items[] }, terms, termsNote, closeTitle[3], closeLede }, landing{ docTitle, description, title[3], sub, whatsappLabel, whatsappMessage, person{ title, photoLabel, lines[2] }, privacy, closeTitle[3], closeLede }, proofNote{ label, caption, business, week, rows[]{ label, value }, fixed, next } }` | The AI brand under `/ai` (2026-10-25; slices 2 to 6 on `feat/ai-brand-2`). `name` is a working name and the ONLY place it is written: every render reads `brand.name`, so a rename is one line. Title arrays are `[before, serif word, after]`. Prices are never written in `brand`: the `/ai/*` pages read `packages` and `carePlan`. `proofNote` is dummy data and always renders labelled. `/ai`'s hero ends on a link strip (Try it, the four verticals, Pricing) built from `verticals`. Each `/ai/*` page sets `document.title` and the meta description from its `docTitle` / `description`, and restores the description on leaving |
-| `packages` | `{ lane, name, price, timeline, timelineChart, featured, explainer, forWho, deliverable, includes[] }[]` | The offers from `02-service-catalog.md`, grouped by `lane` (a `services` slug), in selling order within each. `featured` marks each area's "Start here". `timelineChart` picks the bars on the About page's timeline |
+| `packages` | `{ lane, name, price, timeline, timelineChart, featured, explainer, forWho, deliverable, includes[] }[]` | The offers from `02-service-catalog.md`, grouped by `lane` (a `services` slug), in selling order within each. `featured` marks each area's "Start here". `timelineChart` is not read by any page |
 | `carePlan` | `{ name, price, blurb }` | Retainer. Its price shows only on the plans' result screens (2026-10-09); pages say "optional" |
-| `founder` | `{ name, role, intro, story, photo, basedIn, steps[], principles[], quickFacts[] }` | The `/about` identity layer. `photo` is empty until a real file lands in `public/` (set `photo: '/aniket.jpg'`; the page shows a drawn dusk monogram card meanwhile). `story` renders only when written. `steps` restate promises made elsewhere on the site. `principles` is currently unused by the page. Nothing invented |
-| `toolbox` | `[{ key, outcome, tools[{ name, note }] }]` | The `/about` toolbox, sorted by what each tool does for the client. Notes reuse `proofTools` where one exists |
+| `founder` | `{ name, role, intro, story, cv?, photo, basedIn, steps[], principles[], quickFacts[] }` | The `/about` identity layer. `story` and `cv` (a file path in `public/`) render only when set; no empty slot shows. About reads the `enquiry` and `handover` lines of `steps`. `principles` is unused by the page. Nothing invented |
 | `testimonials` | `{ quote, name, role, business }[]` | **Empty on purpose** — the Testimonials band (3b) renders an honest "references on request" state until a real, attributed quote lands. No placeholder quotes (CLAUDE.md) |
 | `images` | `{ process{}, projects{}, gallery[] }` | **All placeholders.** See *Images* below |
 
@@ -195,20 +177,16 @@ appointment-desk) + the call as a light button.
 
 - `films[slug]` — `{ kind, src, poster, clip?, clipPoster? }`. `kind` is
   `'real'` (the consent signer, shared inbox and lead research tool: captures of the running app) or
-  `'schematic'` (the two client platforms). Read by the home work cards,
-  `/projects` (now a film-led showcase, not a thumbnail list) and the case
-  page. Every surface labels the kind.
-- `heroReel` — the silent loop of the real apps, shown in the Statement band
-  under the problem text (real captures only; phones get the poster). Moved
-  there 2026-09-27 when the brand explainer took the hero card.
-- `stackMarquee` — the moving "Built with" strip under the hero.
+  `'schematic'` (the two client platforms). Read by the case page and the project cards.
+  Every surface labels the kind.
+- `heroReel`, `stackMarquee` and `screenTour` belonged to the earlier home
+  bands; the work-first home does not use them.
 - Source for all of it: `remotion/` + `public/walkthroughs/`, rendered by
   `scripts/render-videos.sh`.
 
 ### Project covers, `projects[].cover`, `COVER_V` (2026-10-09)
 
-- Every project card (the `/projects` grid and the service-page proof cards)
-  shows a designed cover, `projects[].cover = { src, alt }`, instead of a
+- Every project card (`components/ProjectCard.jsx`) shows a designed cover, `projects[].cover = { src, alt }`, instead of a
   shrunk screen or a hover film: one moment that explains the job, in words
   that read at card size, plus a three-step strip. Built as HTML in
   `scripts/covers/<slug>.html` (one `covers.css`), rendered by
@@ -221,9 +199,6 @@ appointment-desk) + the call as a light button.
   (client platforms), "Demo · made-up business" (demo screens). Never put
   invented numbers or client records on a cover. The case pages keep the
   films and real screens; without a `cover` a card falls back to them.
-- Also on the /about "The work" band (2026-10-09): each film card's poster is
-  the project cover, with the kind of film as a label in the card body and
-  one "Watch the film" button that opens the lightbox. Nothing on the picture.
 - Service doors (`components/ServiceDoor.jsx`, the two cards at the foot of
   each service page) use `services[].cover = { src, alt }`, one per area,
   from `scripts/covers/service-<slug>.html`, tagged "Illustration · how it
@@ -235,9 +210,8 @@ appointment-desk) + the call as a light button.
   screens but no film yet: Appointment Desk, Practice Knowledge Assistant,
   Website Answer Widget (captured by `scripts/capture-demos.mjs`: n8n's real
   chat UI, replies recorded from real test executions and replayed). The
-  `/projects` grid and the service-page proof cards (both
-  `components/ProjectCard.jsx`, data from `components/projectCard.js`,
-  since 2026-10-09) show `cover`, cropped to `card` (else `focus`) by
+  project cards (`components/ProjectCard.jsx`, data from
+  `components/projectCard.js`) show `cover`, cropped to `card` (else `focus`) by
   `components/ScreenStill.jsx`; the light captures sit in a window frame on
   the dark well, and the truth label is in the card's meta row, never on
   the picture; the case page steps
@@ -245,9 +219,7 @@ appointment-desk) + the call as a light button.
   `src/walkthroughs.js`). A film in `films` always wins.
 - `stillLabel`: the one badge and caption every still surface uses.
 - `mediaKind(slug)`: `'real'` or `'schematic'`, from the film or the still.
-- Placement: all three on `/ai`, the widget also on `/websites`, all on
-  `/projects`. Not on home: the Work band is "three working tools" with
-  films, and a still-only row there would be a second idea in the band.
+- Placement: all three on `/ai`, the widget also on `/websites`.
 
 ### Images — all empty, and that is deliberate
 
@@ -311,34 +283,52 @@ the picture cannot drift out of agreement with the prose beside it.
 The hero no longer quotes this project (`site.heroProof` was removed
 2026-09-27); the brand explainer film carries the proof instead.
 
-## Home page composition
+## The work list (`src/work.js`)
 
-Ten bands, in the order a stranger reads them. Each band is **one file in
-`src/pages/home/`**; `HomePage.jsx` is composition only. Section CSS stays in
-the single `src/pages/HomePage.css`, ordered to match, and the `b` suffixes are
-the bands added in the second pass — they keep the original numbering so the
-stylesheet still reads top-to-bottom in page order.
+The one list of work shown on the home stage, the home grid, `/projects` and the
+row on `/about`. Order in the file is order on the page. `data.js` and `work.js`
+are the two data files; a new piece of work is one entry here.
 
-The stylesheet is deliberately **not** split per band: several of its rules beat
-`index.css` on source order alone, so one import from one place is what keeps
-that order fixed. The reasoning is repeated in a comment in `HomePage.jsx`.
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Unique; a project or concept slug |
+| `type` | string | One of `workTypes`: `software`, `websites`, `reels`, `photos` |
+| `title` | string | Tile title |
+| `status` | string | The short truth label under the title. Always says when the business or the data is made up |
+| `live` | boolean | `true` only for something real people use today |
+| `media` | `{ kind, src, alt, w, h, focus }` | `kind` is `image`, `video` (adds `poster`) or `compare` (adds `before`; `src` is the after). `focus` is a CSS `object-position` |
+| `to` | string | The page the tile opens |
+| `stage` | boolean | The piece the home stage shows for its type (one each) |
+| `home` | boolean | Also a tile in the home grid |
 
-| # | Band | File in `src/pages/home/` | Reads from |
-|---|---|---|---|
-| 1 | Hero (dusk scene with the brand explainer; poster on phones) | `Hero.jsx` | `site.headline`, `site.subtitle`, `explainers.brand`, `whatsappPrefill.audit` |
-| 1b | Statement + showreel | `Statement.jsx` | `heroReel` |
-| 2 | Work | `Work.jsx` | `projects`, `films` |
-| 4 | Services: three doors, one per area, each opening its service page | `Services.jsx` | `services`, `site.guarantee`, `carePlan` (via `components/Pricing.jsx`, `components/ServiceDoor.jsx`) |
-| 2b | Product tour | `Tour.jsx` | `screenTour` |
-| 2c | Connect | `Connect.jsx` | nothing (its copy lives in the file) |
-| 3b | Testimonials | `Testimonials.jsx` | `testimonials` (empty → honest slot) |
-| 3 | Process | `Process.jsx` | `process` |
-| 5 | FAQ | `Faq.jsx` | `faq` (the service pages pass their own `items`) |
-| 6 | Closing CTA | `Cta.jsx` | `site.pricingAnchor` filled from each area's `services[].from` |
+Exports: `workTypes`, `work`, `activeTypes` (only types with something to show,
+so there is never an empty tab), `homeWork`, `stagePieces`.
 
-The full price cards moved to the service pages on 2026-09-30, and off the
-site on 2026-10-09 (package prices only on the plans' result screens); the home
-page only says what the three areas are and where each starts.
+**Retired tiles.** The Practice Knowledge Assistant, the Website Answer Widget
+and the three demo screens (missed enquiry rescue, proposal drafter, trial class
+desk) are not in the list. Their `/projects/:slug` pages stay in `data.js` and
+open by URL.
+
+Only work cleared to be public goes in this file or in `public/`: the repo is
+public, so anything committed can be read.
+
+## Home page
+
+Work first. The look is "One light" (`docs/design-system.md`). Order:
+
+| # | Band | Holds |
+|---|---|---|
+| 1 | Hero | The headline and the stage: real work on the first screen, type tabs under it (`stagePieces`), the saffron stream |
+| 2 | Work grid | `homeWork` |
+| 3 | Services | Three areas with their "from" prices |
+| 4 | Who you deal with | The person |
+| 5 | How it works | One row, plus the guarantee |
+| 6 | Questions | Four: cost, time, ownership, data |
+| 7 | Close | The ask |
+
+New home parts live in `src/pages/home/stage/`. Section CSS stays in the single
+`src/pages/HomePage.css`, imported from one place: several of its rules beat
+`index.css` on source order alone, so it is not split.
 
 ### Funnel: every page ends on a free first step (2026-10-09)
 
@@ -358,11 +348,11 @@ Plan.
 
 | Route | Funnel beats |
 |---|---|
-| `/` | Hero "Get started" + Book a free call, trust line kept; close band "Get started". The ∞ loop (`funnelPath`) still tells the AI path |
+| `/` | "Get started" on the first screen and in the close |
 | `/websites`, `/software`, `/ai` | Hero, close band and the prices band's button use the area's own step 1 ("Plan your website" / "Plan your software" / "Get your free AI check"); hero foot "Free website plan first, no obligation" etc. Prices band: the area's "from" price, "Always included", the plan button, then `PATH_INTRO` and the area's `PathStrip`. Websites showcase ends "Plan your website". OtherAreas ends "Not sure which of the three comes first?" to `/start` |
 | `/projects` | Rehook under the lede and the closing box: "Get started" (`/start`) + call |
 | `/projects/:slug` | Closing box names the project; its button is the plan of the one area whose `proof` lists the project (e.g. care-journey to the software plan, appointment-desk to the AI check), else "Get started" (projects in two areas' proof) |
-| `/about` | Hero "Get started"; Steps band rehook to `/start` |
+| `/about` | "Get started" + call in the hero and in the close band |
 | `/contact` | Hero and NextSteps rehooks to `/start`. Form and email unchanged |
 | `/privacy` | Mentions the website and software plans beside the AI check; ends on a rehook to `/start` |
 
@@ -411,7 +401,7 @@ real figures.
 | 6 | Rewrite each project as a case study (Problem → System → Outcome) | **Done** — all four scaffolded in data and rendered by `ProjectDetailPage.jsx`. Numbers are still directional |
 | 7 | Proof strip on home | **Done** — `proofTools` renders as band 1b. Testimonial band (3b) now exists too, as an **empty slot**: it renders an honest "references on request" state until Aniket supplies a real attributed quote. None invented |
 | 8 | Pricing anchor | **Done** — `site.pricingAnchor` in the CTA band, and `packages` renders the full grid |
-| 9 | `/about` page + CV download | **Page done (2026-09-11)** — `/about` renders the identity layer from `founder`. CV PDF and a real headshot still blocked on Aniket, but the page renders labelled slots for both rather than waiting on them |
+| 9 | `/about` page + CV download | **Page done**: the CV button and the story appear once `founder.cv` / `founder.story` are set; until then nothing shows |
 
 ### Demo projects (2026-09-30)
 

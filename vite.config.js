@@ -1,12 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { site, seo, services, projects, brand } from './src/data.js'
+import { site, seo, services } from './src/data.js'
+import { work } from './src/work.js'
 
 /* ------------------------------------------------------------------
    siteMeta: writes everything that depends on the site's address or its
    positioning from ONE place (site.origin, seo, services in src/data.js):
 
-   - the %…% tokens in index.html (title, description, canonical, og:*,
+   - the %…% tokens in index.html (title, description, og:*,
      twitter:*, and the JSON-LD block)
    - robots.txt and sitemap.xml, emitted into dist/ (and served by the dev
      server), so the sitemap lists exactly the routes and case studies that
@@ -27,8 +28,8 @@ function jsonLd() {
         '@id': abs('/#person'),
         name: 'Aniket',
         url: abs('/'),
-        jobTitle: 'Digital systems builder for service businesses',
-        description: site.subtitle,
+        jobTitle: 'Builds websites, software and AI for service businesses',
+        description: site.description,
         address: { '@type': 'PostalAddress', addressCountry: 'IN' },
         knowsAbout: [
           'Booking and scheduling systems',
@@ -47,7 +48,7 @@ function jsonLd() {
       {
         '@type': 'ProfessionalService',
         '@id': abs('/#service'),
-        name: 'Aniket · Digital Systems Builder',
+        name: 'Aniket',
         url: abs('/'),
         image: abs(seo.ogImage),
         description: seo.description,
@@ -58,17 +59,9 @@ function jsonLd() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Services',
-          /* One offer per service area with its "from" price only
-             (2026-10-09): package prices are shown on the plans' result
-             screens, never published here. */
           itemListElement: services.map((area) => ({
             '@type': 'Offer',
             url: abs(area.path),
-            priceSpecification: {
-              '@type': 'PriceSpecification',
-              priceCurrency: 'USD',
-              minPrice: Number(area.from.usd.replace(/[^0-9.]/g, ''))
-            },
             itemOffered: {
               '@type': 'Service',
               name: area.name,
@@ -83,7 +76,7 @@ function jsonLd() {
   return JSON.stringify(graph).replace(/</g, '\\u003c')
 }
 
-const routes = ['/', '/start', '/start/website', '/start/software', '/ai-check', '/websites', '/software', '/ai', '/ai/try', ...brand.verticals.map((v) => `/ai/for/${v.slug}`), '/ai/pricing', '/ai/every-enquiry', '/projects', '/about', '/contact', '/privacy', ...projects.map((p) => `/projects/${p.slug}`)]
+const routes = ['/', '/websites', '/software', '/ai', '/projects', '/about', '/contact', '/start', '/privacy', ...new Set(work.map((w) => w.to).filter(Boolean))]
 
 function sitemap() {
   const today = new Date().toISOString().slice(0, 10)
@@ -97,7 +90,6 @@ const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}
 
 function siteMeta() {
   const tokens = {
-    SITE_ORIGIN: ORIGIN,
     SEO_TITLE: escAttr(seo.title),
     SEO_DESCRIPTION: escAttr(seo.description),
     OG_TITLE: escAttr(seo.ogTitle),

@@ -1,0 +1,9 @@
+/* Pages that are only words: privacy, not found. */
+.plain { padding: 8vh 0 14vh; min-height: 80vh; }
+.plain h1 { max-width: 13ch; }
+.plain .lede { margin: 1.5rem 0 2rem; }
+.plain dl { margin-top: 4rem; }
+.plain dl > div { display: grid; grid-template-columns: 260px minmax(0, 62ch); gap: 1rem 60px; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.plain dt { font: 500 1.4rem/1.2 Archivo, sans-serif; letter-spacing: -.025em; }
+.plain dd { margin: 0; }
+@media (max-width: 820px) { .plain dl > div { grid-template-columns: 1fr; gap: .5rem; } }

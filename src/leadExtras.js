@@ -1,16 +1,13 @@
 /* ------------------------------------------------------------------
    The structured fields every lead carries on top of the original ones
-   (docs/outreach/2026-10-09-funnel-strategy.md, sections 4 and 6). The
-   original fields (name, email, company, workflow_broken, service,
-   budget_band, source, submitted_at) are untouched, so the live n8n
-   intake keeps working; these are extra keys it can ignore until the
-   v2 workflow (n8n/UPGRADE-2026-10.md) files them in their own columns.
+   (name, email, company, workflow_broken, service, budget_band, source,
+   submitted_at). The live n8n intake reads these names, so keep them.
 
      phone          WhatsApp number, normalised to +<digits> where the
                     country is clear ('' when none was given)
      timing         the "When do you need it?" answer, in words
-     package        the package and the price shown on the result screen
-     lead_temp      hot / warm / cold, by the strategy's rule (below)
+     package        '' (the site shows no packages)
+     lead_temp      hot / warm / cold, by leadTemp below
      utm_source, utm_medium, utm_campaign, landing_page
                     where the visit started, kept for the session
    ------------------------------------------------------------------ */
@@ -69,28 +66,16 @@ export function normalisePhone(raw) {
   return digits
 }
 
-/* Hot / warm / cold for the website and software plans (strategy,
-   section 4):
-     cold  the budget is below where the package starts, or "no fixed
-           date yet"
-     hot   the budget fits, it is wanted within a month, and a WhatsApp
-           number was given
-     warm  everything in between: the budget fits but later, the budget
-           is "not sure", or no number was given
-   `budgetBelow` is true / false, or null when the band is "not sure". */
-export function planTemp({ budgetBelow, when, phone }) {
-  if (budgetBelow === true || when === 'open') return 'cold'
-  if (budgetBelow === false && (when === 'asap' || when === 'month') && phone) return 'hot'
-  return 'warm'
-}
-
-/* The AI check asks no budget or date, so its rule is the strategy's
-   AI-only part: hot needs a number plus 30+ enquiries a week or a team
-   of 3+; a team of 1 or 2 with fewer than 10 enquiries is cold. */
-export function aiTemp({ enquiries, team, phone }) {
-  const small = team === '1-2' && enquiries === 'lt10'
-  if (small) return 'cold'
-  const busy = enquiries === '30-100' || enquiries === '100+' || (team && team !== '1-2')
-  if (busy && phone) return 'hot'
+/* How ready a lead is, from the /start answers:
+     hot   money is set, or can be agreed this month, AND it is needed
+           within a month AND a WhatsApp number was given
+     cold  money is "not yet", or there is no fixed date
+     warm  everything else
+   `money` is 'set' | 'month' | 'compare' | 'none', `when` is
+   'asap' | 'month' | 'quarter' | 'open', `phone` the normalised number
+   ('' when none was given). Only hot and warm are offered a call. */
+export function leadTemp({ money, when, phone }) {
+  if (money === 'none' || when === 'open') return 'cold'
+  if ((money === 'set' || money === 'month') && (when === 'asap' || when === 'month') && phone) return 'hot'
   return 'warm'
 }

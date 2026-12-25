@@ -19,9 +19,11 @@ export function projectCard(slug, overrides = {}) {
   const project = projects.find((p) => p.slug === slug)
   const film = films[slug]
   const still = !film && stills[slug]
-  const kind = mediaKind(slug)
+  /* `inUse` (src/bill-tracker.js): a tool someone uses, whose pictures are
+     the real screens filled with made-up data. */
+  const kind = project.inUse ? 'live' : mediaKind(slug)
 
-  let label
+  let label = project.inUse ? 'In use · made-up bills' : undefined
   let media
   if (still) {
     label = still.kind === 'demo' ? labelFor(slug).badge : 'Working demo · recorded test run'

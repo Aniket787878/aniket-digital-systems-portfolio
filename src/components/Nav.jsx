@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { StartCta, TalkCta } from './FunnelCta.jsx'
-import { brand, whatsappPrefill } from '../data.js'
+import { whatsappPrefill } from '../data.js'
 import { usePrimaryInView } from '../usePrimaryInView.js'
 
 /*
@@ -101,8 +101,8 @@ export default function Nav() {
           </NavLink>
           <NavLink to="/websites">Websites</NavLink>
           <NavLink to="/software">Software</NavLink>
-          <NavLink to="/ai">{brand.name}</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/ai">AI</NavLink>
+          <NavLink to="/projects">Work</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </nav>
@@ -154,8 +154,8 @@ export default function Nav() {
           </NavLink>
           <NavLink to="/websites">Websites</NavLink>
           <NavLink to="/software">Software</NavLink>
-          <NavLink to="/ai">{brand.name}</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/ai">AI</NavLink>
+          <NavLink to="/projects">Work</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           {/* Room to breathe here: "Get started" first, then the call

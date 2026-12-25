@@ -26,7 +26,7 @@ const PAGE_NAMES = {
   '/websites': 'Websites',
   '/software': 'Software',
   '/ai': 'AI',
-  '/projects': 'Projects',
+  '/projects': 'Work',
   '/about': 'About'
 }
 

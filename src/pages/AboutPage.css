@@ -1,24 +1,26 @@
 /* ============================================================
-   About page, in the Dusk system (docs/design-system.md).
-   Grounds (.night / .paper), .h2, .soft, the pill label and the
-   buttons come from index.css and HomePage.css; this sheet only lays
-   out the About bands. It loads after HomePage.css (App imports
-   HomePage first), so a tie here wins. All classes prefixed `about-`.
+   About page: "One light" (docs/design-system.md). Near-black ground
+   throughout, saffron only on the main button and the one serif word.
+   Grounds (.night), .h2 and the buttons come from index.css and
+   HomePage.css; this sheet only lays out the About bands. It loads
+   after HomePage.css (App imports HomePage first), so a tie here wins.
+   All classes prefixed `about-`.
    ============================================================ */
 
-.about-band-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+.about-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+  color: var(--peach);
 }
 
 /* ---------- 1. Portrait hero ---------- */
 
 .about-hero {
   padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 5.5rem));
-  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .about-hero-grid {
@@ -44,15 +46,14 @@
   color: var(--ink);
 }
 
-.about-title-warm {
+.about-title-line {
   display: block;
-  color: var(--peach);
   /* keeps "on." from sitting alone on the last line */
   text-wrap: balance;
 }
 
 .about-lede,
-.about-story {
+.about-story p {
   max-width: 54ch;
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -239,669 +240,151 @@
   color: var(--muted);
 }
 
-/* ---------- 2. Steps ---------- */
+/* ---------- 2. The bands under the hero ---------- */
 
-.about-steps-rail {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+/* Night on night: half the usual band padding on each side. */
+.about-band {
+  padding-block: clamp(3rem, 5.5vw, 4.5rem);
 }
 
-/* The line runs between the first and last dot centres; the saffron fill
-   grows along it to the active step. */
-.about-steps-track {
-  position: absolute;
-  top: 21px;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: #ddd7cf;
-  border-radius: 2px;
+.about-h2 {
+  color: var(--ink);
 }
 
-.about-steps-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  border-radius: inherit;
-  transform-origin: left;
-  transform: scaleX(var(--progress, 0));
-  transition: transform 0.6s var(--ease-out);
-}
-
-.about-steps-tab {
-  position: relative;
+.about-story {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0 0.25rem 0.25rem;
-  background: none;
-  border: 0;
-  font: inherit;
-  color: var(--muted-dark);
-  cursor: pointer;
+  align-items: flex-start;
+  gap: 1.25rem;
 }
 
-.about-steps-dot {
+.about-story-band {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.about-story-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-link:hover {
+  color: var(--peach);
+}
+
+.about-steps {
   display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 2px solid #ddd7cf;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-steps li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.about-step-num {
+  display: block;
+  margin-bottom: 0.75rem;
   font-size: 0.875rem;
-  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--muted-dark);
-  transition: background-color var(--dur-mid) ease, border-color var(--dur-mid) ease,
-    color var(--dur-mid) ease, transform var(--dur-mid) var(--ease-out);
+  color: var(--muted);
 }
 
-.about-steps-label {
-  font-size: 0.9375rem;
+.about-steps h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.375rem;
   font-weight: 500;
-  transition: color var(--dur-mid) ease;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
-.about-steps-tab:hover .about-steps-dot {
-  border-color: var(--accent);
-  color: var(--accent-deep);
+.about-steps p {
+  max-width: 40ch;
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 
-.about-steps-tab.is-done .about-steps-dot {
-  border-color: var(--accent);
-  color: var(--accent-deep);
-  background: var(--accent-tint);
-}
-
-.about-steps-tab.is-active .about-steps-dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink-strong);
-  transform: scale(1.08);
-}
-
-.about-steps-tab.is-active .about-steps-label {
-  color: var(--ink-dark);
-}
-
-.about-steps-tab:focus-visible {
-  outline: none;
-}
-
-.about-steps-tab:focus-visible .about-steps-dot {
-  outline: 2px solid var(--accent-deep);
-  outline-offset: 3px;
-}
-
-/* All panels share one grid cell: the stage is as tall as the tallest
-   step, so the page below never jumps. */
-.about-steps-stage {
-  display: grid;
-}
-
-.about-steps-panel {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  visibility: hidden;
-}
-
-.about-steps-panel.is-active,
-.about-steps-panel.is-listed {
-  visibility: visible;
-}
-
-/* Hidden only once its fade-out has played (Motion's 0.5s), so the
-   outgoing step cross-fades instead of vanishing. */
-.about-steps-panel:not(.is-active) {
-  transition: visibility 0s linear 0.5s;
-}
-
-/* ---- Scroll-driven build (tablet and up, motion allowed) ----
-   A tall track with a sticky, full-height frame inside: the frame holds
-   the rail and the stage while the track scrolls past (STEP_VH per step,
-   Steps.jsx), then lets go with the track's end, so the next band follows
-   on with no jump. Nothing between here and the page may set overflow
-   (it would break the sticky). */
-.about-steps-pin {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+.about-work-head {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: var(--nav-h);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-/* The scroll drives the fill frame by frame: no easing on top of it. */
-.about-steps-fill.is-scrubbed {
-  transition: none;
-}
-
-/* ---- Phones and reduced motion: the five steps, stacked ---- */
-/* Each step its own row (the pinned build stacks all five in one cell). */
-.about-steps-list > .about-steps-panel {
-  grid-area: auto;
-}
-
-.about-steps-list {
+.about-work {
   display: grid;
-  gap: clamp(2.75rem, 8vw, 4rem);
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.about-steps-copy {
+.about-piece {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1.1rem;
+  gap: 0.25rem;
+  color: var(--ink);
 }
 
-.about-steps-count {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--accent-deep);
+.about-piece:hover {
+  color: var(--ink);
 }
 
-.about-steps-title {
-  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-}
-
-.about-steps-text {
-  max-width: 46ch;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: #4a453f;
-}
-
-.about-steps-gets {
-  margin-top: 0.25rem;
-}
-
-/* The artifact: a white card floating on a saffron-tinted field, the
-   design system's "panel". */
-.about-steps-art {
-  display: grid;
-  place-items: center;
-  min-height: 21rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border-radius: 24px;
-  background: var(--accent-tint);
-}
-
-.about-art-card {
-  width: 100%;
-  max-width: 24rem;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 1px 0 rgba(22, 20, 18, 0.04), 0 24px 48px -24px rgba(122, 58, 18, 0.35);
-  overflow: hidden;
-  color: var(--ink-dark);
-}
-
-.about-art-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.1rem;
-  border-bottom: 1px solid #efe9e2;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted-dark);
-}
-
-.about-art-bar svg {
-  color: var(--accent-deep);
-}
-
-.about-art-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.25rem 1.1rem 1.2rem;
-}
-
-.about-art-bubble {
-  align-self: flex-end;
-  max-width: 88%;
-  padding: 0.8rem 1rem;
-  border-radius: 14px 14px 4px 14px;
-  background: #fdf0e3;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.about-art-status {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8125rem;
-  color: var(--muted-dark);
-}
-
-.about-art-status svg {
-  color: var(--accent-deep);
-}
-
-.about-art-call {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.about-art-ring {
-  flex: none;
-  width: 84px;
-  height: 84px;
-  transform: rotate(-90deg);
-}
-
-.about-art-ring circle {
-  fill: none;
-  stroke-width: 5;
-}
-
-.about-art-ring-bg {
-  stroke: #f1ebe4;
-}
-
-.about-art-ring-fg {
-  stroke: var(--accent);
-  stroke-linecap: round;
-}
-
-.about-art-ring text {
-  transform: rotate(90deg);
-  transform-origin: 40px 40px;
-  font-size: 15px;
-  font-weight: 500;
-  fill: var(--ink-dark);
-}
-
-.about-art-list {
-  list-style: none;
-  display: grid;
-  gap: 0.55rem;
-  font-size: 0.9375rem;
-}
-
-.about-art-list li::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 0.55rem;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: 0.15em;
-}
-
-.about-art-doc {
-  display: grid;
-}
-
-.about-art-doc > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px dashed #e6ded5;
-  font-size: 0.9375rem;
-}
-
-.about-art-doc dt {
-  color: var(--muted-dark);
-}
-
-.about-art-doc dd {
-  text-align: right;
-  font-weight: 500;
-}
-
-.about-art-bars {
-  list-style: none;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.about-art-bars li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.875rem;
-}
-
-.about-art-bar-track {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  height: 8px;
-  border-radius: 999px;
-  background: #f4eee7;
-  overflow: hidden;
-}
-
-.about-art-bar-fill {
+/* 16:9, so the drawn covers show whole and screen captures lose only
+   their foot. */
+.about-piece-media {
   display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-3);
+}
+
+.about-piece-media img {
+  display: block;
+  width: 100%;
   height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
-  transform-origin: left;
+  object-fit: cover;
+  transition: transform var(--dur-mid) var(--ease-out);
 }
 
-.about-art-bar-time {
-  color: var(--muted-dark);
+.about-piece:hover img {
+  transform: scale(1.03);
 }
 
-.about-art-checks {
-  list-style: none;
-  display: grid;
-  gap: 0.8rem;
-  font-size: 0.9375rem;
-}
-
-.about-art-checks li {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.about-art-tick {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-}
-
-.about-art-checks .is-optional {
-  color: var(--muted-dark);
-}
-
-.about-art-checks .is-optional .about-art-tick {
-  background: transparent;
-  border: 1.5px dashed var(--accent);
-  color: var(--accent-deep);
-}
-
-/* ---------- 3. Toolbox ---------- */
-
-.about-toolbox-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
-}
-
-.about-toolbox-list {
-  display: grid;
-  border-top: 1px solid var(--line-strong);
-}
-
-.about-toolbox-row {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 1.35rem 0.25rem;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line-strong);
-  font: inherit;
-  text-align: left;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color var(--dur-mid) ease;
-}
-
-.about-toolbox-num {
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-.about-toolbox-outcome {
-  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.about-toolbox-arrow {
-  display: inline-grid;
-  opacity: 0;
-  transform: translateX(-6px);
-  color: var(--accent);
-  transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease-out);
-}
-
-.about-toolbox-row:hover,
-.about-toolbox-row.is-active {
-  color: var(--ink);
-}
-
-.about-toolbox-row.is-active .about-toolbox-num {
-  color: var(--accent);
-}
-
-.about-toolbox-row.is-active .about-toolbox-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-.about-toolbox-row:focus-visible {
+.about-piece:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -2px;
-  border-radius: 8px;
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
-.about-toolbox-panel {
-  position: sticky;
-  top: calc(var(--nav-h) + 2rem);
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  border-radius: 24px;
-  background: var(--night-2);
-  border: 1px solid var(--line);
-}
-
-.about-toolbox-tools {
-  list-style: none;
-  display: grid;
-  gap: 1.5rem;
-}
-
-.about-toolbox-tools li + li {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.about-toolbox-name {
-  font-size: 1.25rem;
+.about-piece-title {
+  font-size: 1.0625rem;
   font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 0.4rem;
 }
 
-.about-toolbox-note {
-  font-size: 0.9875rem;
-  line-height: 1.6;
-  color: var(--muted);
-  max-width: 44ch;
-}
-
-/* ---------- 4. Films ---------- */
-
-.about-films-row {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.about-film {
-  grid-column: span 2;
-  min-width: 0;
-}
-
-.about-film:nth-child(-n + 2) {
-  grid-column: span 3;
-}
-
-/* The poster is a button: reset it to the well ProjectCard.css draws. */
-.about-film-media {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-}
-
-.about-film-media:focus-visible {
-  outline: 2px solid var(--accent-deep);
-  outline-offset: 3px;
-}
-
-.about-film-media:hover .pc-media-inner {
-  scale: 1.03;
-}
-
-/* The card's foot: the one play affordance, then the case study. */
-.about-film-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem 1.5rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-.about-film-actions .pc-cta {
-  margin-top: 0;
-  padding-top: 0;
-}
-
-.about-film-watch {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
-  border: 1px solid rgba(22, 20, 18, 0.14);
-  border-radius: 999px;
-  background: none;
-  font: inherit;
+.about-piece-status {
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink-dark);
-  cursor: pointer;
-  transition: border-color var(--dur-mid) ease;
-}
-
-/* Measures 150x39px on a phone -- short of the 44px thumb-target floor.
-   Invisible ::after rather than padding, so the pill's visual size doesn't
-   change. */
-.about-film-watch::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: max(100%, 44px);
-  height: 44px;
-}
-
-.about-film-watch-icon {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--ink-dark);
-  color: #fff;
-  transition:
-    background-color var(--dur-mid) ease,
-    color var(--dur-mid) ease;
-}
-
-.about-film-watch:hover {
-  border-color: rgba(22, 20, 18, 0.32);
-}
-
-.about-film-watch:hover .about-film-watch-icon,
-.about-film-media:hover ~ .pc-body .about-film-watch-icon {
-  background: var(--accent);
-  color: var(--accent-ink-strong);
-}
-
-.about-film-watch:focus-visible {
-  outline: 2px solid var(--accent-deep);
-  outline-offset: 3px;
-}
-
-/* The project card, on the paper ground: a white surface with a
-   hairline, dark ink; the picture well stays dark like everywhere else. */
-.pc.pc-paper {
-  background: #fff;
-  border-color: rgba(22, 20, 18, 0.08);
-  box-shadow: 0 1px 2px rgba(22, 20, 18, 0.04);
-  color: var(--ink-dark);
-}
-
-.pc.pc-paper:hover {
-  background: #fff;
-  border-color: rgba(22, 20, 18, 0.16);
-}
-
-.pc-paper .pc-title {
-  color: var(--ink-dark);
-}
-
-.pc-paper .pc-sub,
-.pc-paper .pc-meta {
-  color: var(--muted-dark);
-}
-
-.pc-paper .pc-label.is-real::before {
-  background: var(--accent-deep);
-}
-
-.pc-paper .pc-cta {
-  align-self: flex-start;
-  color: var(--accent-deep);
-}
-
-/* Beats ProjectCard.css's whole-card hover, which lights the cue in the
-   night ink (white on this white card). */
-.pc.pc-paper:hover .pc-cta {
-  color: var(--accent-deep);
-}
-
-.pc.pc-paper .pc-cta:hover {
-  color: var(--ink-dark);
-}
-
-.pc-paper .pc-cta:focus-visible {
-  outline: 2px solid var(--accent-deep);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.pc-paper .pc-arrow {
-  color: inherit;
+  color: var(--muted);
 }
 
 
@@ -919,22 +402,15 @@
     max-width: 24rem;
   }
 
-  .about-steps-panel,
-  .about-toolbox-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-toolbox-panel {
-    position: static;
-  }
-
-  .about-films-row {
+  .about-work {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .about-film,
-  .about-film:nth-child(-n + 2) {
-    grid-column: span 1;
+@media (max-width: 760px) {
+  .about-steps,
+  .about-work {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -997,48 +473,5 @@
 
   .about-fact dt {
     margin: 0;
-  }
-
-  .about-steps-dot {
-    width: 38px;
-    height: 38px;
-    font-size: 0.8125rem;
-  }
-
-  .about-steps-track {
-    top: 18px;
-  }
-
-  .about-steps-label {
-    font-size: 0.8125rem;
-  }
-
-  .about-steps-art {
-    min-height: 0;
-    padding: 1.25rem;
-  }
-
-
-  /* Films: a swipeable row inside its own box, so the page never scrolls
-     sideways. It bleeds to the screen edge and snaps card by card. */
-  .about-films-row {
-    display: flex;
-    gap: 1rem;
-    margin-inline: calc(var(--container-pad) * -1);
-    padding-inline: var(--container-pad);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--container-pad);
-    scrollbar-width: none;
-  }
-
-  .about-films-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .about-film,
-  .about-film:nth-child(-n + 2) {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
   }
 }

@@ -282,7 +282,7 @@ try {
     if (points !== 4) fail(`ai ${size.name}: own-it band has ${points} points, not 4`)
     if (size.name === 'phone') await page.click('.nav-toggle')
     const nav = await page.locator(size.name === 'phone' ? '.nav-panel' : '.nav-links').innerText()
-    if (!nav.includes(brand.name)) fail(`ai ${size.name}: nav is missing "${brand.name}"`)
+    if (!/(^|\n)AI(\n|$)/.test(nav)) fail(`ai ${size.name}: nav is missing "AI"`)
     await page.close()
   }
   await walkCheck(browser)

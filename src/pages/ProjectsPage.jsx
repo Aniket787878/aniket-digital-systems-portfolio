@@ -1,143 +1,107 @@
-import { useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { projects, whatsappPrefill, mediaKind } from '../data.js'
-import ProjectCard from '../components/ProjectCard.jsx'
-import { projectCard } from '../components/projectCard.js'
-import { StartCta, TalkCta, Rehook } from '../components/FunnelCta.jsx'
-import { useMedia, firstSentence } from './home/stage/work/shared.js'
+import { useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { work, activeTypes } from '../work.js'
+import { whatsappPrefill } from '../data.js'
+import { StartCta, TalkCta } from '../components/FunnelCta.jsx'
+import WorkTile from './projects/WorkTile.jsx'
+import { planRows, aspectOf } from './projects/layout.js'
 import { track } from '../analytics.js'
 import { useDocumentTitle } from '../useDocumentTitle.js'
+import './projects/work.css'
 
-/* Spec 6 (mobile plan, 11 Oct 2026): on phones, a 3-way switch replaces
-   the one long list — Hick's law, honest groups instead of twelve equal
-   cards, "In real use" (the two client platforms) first because it's the
-   strongest proof. `kind` matches `mediaKind()` in data.js, so the
-   counts always come from the same place every card's own label does.
-   Desktop keeps the single full list, as before: no switch there. */
 const TABS = [
-  { id: 'live', label: 'In real use', kind: 'schematic' },
-  { id: 'demos', label: 'Working demos', kind: 'real' },
-  { id: 'screens', label: 'Demo screens', kind: 'demo' }
+  { id: 'all', label: 'All', count: work.length },
+  ...activeTypes.map((t) => ({ ...t, count: work.filter((w) => w.type === t.id).length }))
 ]
 
-const LEDE =
-  'Complete systems, each designed, built and shipped end to end. The ' +
-  'clinic platform runs an eleven-therapist practice every ' +
-  'day; the care journey platform, for online recovery care, is in ' +
-  'pre-launch. The consent signer, the shared inbox and the lead ' +
-  'research tool are tools I built to work the same ideas, and the next ' +
-  'three are AI assistants for a fictional physio clinic. The last three ' +
-  'are demo screens for made-up businesses: designed screens that show a ' +
-  'flow step by step, not live systems.'
+/* Links shared before the type tabs used ?show=. The two groups of built
+   things were software; anything else falls back to All. */
+const OLD_SHOW = { live: 'software', demos: 'software' }
 
 export default function ProjectsPage() {
-  useDocumentTitle('Projects · Aniket')
-  const phone = useMedia('(max-width: 760px)')
+  useDocumentTitle('Work · Aniket')
   const [params, setParams] = useSearchParams()
+  const tabRefs = useRef({})
 
-  const groups = useMemo(
-    () => TABS.map((tab) => ({ ...tab, items: projects.filter((p) => mediaKind(p.slug) === tab.kind) })),
-    []
-  )
+  const wanted = params.get('type') ?? OLD_SHOW[params.get('show')]
+  const active = TABS.some((t) => t.id === wanted) ? wanted : 'all'
+  const rows = planRows(active === 'all' ? work : work.filter((w) => w.type === active))
 
-  const activeId = TABS.some((t) => t.id === params.get('show')) ? params.get('show') : TABS[0].id
-  const activeGroup = groups.find((g) => g.id === activeId) ?? groups[0]
-
-  function selectTab(id) {
+  function select(id) {
+    if (id === active) return
     track('proj_tab', { tab: id })
     const next = new URLSearchParams(params)
-    if (id === TABS[0].id) next.delete('show')
-    else next.set('show', id)
+    next.delete('show')
+    if (id === 'all') next.delete('type')
+    else next.set('type', id)
     setParams(next, { replace: true })
   }
 
-  /* Desktop never filters (as now); phones show only the active tab's
-     cards, so "every project is reachable" by switching tabs. */
-  const list = phone ? activeGroup.items : projects
+  function onKeyDown(e) {
+    const at = TABS.findIndex((t) => t.id === active)
+    const to = {
+      ArrowRight: (at + 1) % TABS.length,
+      ArrowLeft: (at - 1 + TABS.length) % TABS.length,
+      Home: 0,
+      End: TABS.length - 1
+    }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    select(TABS[to].id)
+    tabRefs.current[TABS[to].id]?.focus()
+  }
 
   return (
-    <section className="container page page-wide">
-      <p className="eyebrow">Projects</p>
-      <h1 className="page-title">Projects</h1>
-      {/* Phones get the short version; the full paragraph (CSS, hidden on
-          phones) carries the same facts for wider screens. Both sit in the
-          DOM so a screen reader's reading order matches what shows. */}
-      <p className="page-lede page-lede-phone">
-        {firstSentence(LEDE)} Each one is labelled for what it is.
-      </p>
-      <p className="page-lede page-lede-full">{LEDE}</p>
+    <section className="container page page-wide wk-page">
+      <header className="wk-head">
+        <h1 className="page-title">Work</h1>
+        <p className="page-lede">Things I have built. Each one says what it is.</p>
+      </header>
 
-      {/* The story loop's question, asked before the proof: the visitor
-          reads every card below with their own business in mind. */}
-      <Rehook
-        className="projects-rehook"
-        question="Reading these for your own business?"
-        label="Start with what you want to build"
-        placement="projects-top"
-      />
-
-      <div className="proj-switch" role="tablist" aria-label="Show projects by kind">
-        {groups.map((group) => (
+      <div className="wk-tabs" role="tablist" aria-label="Show work by type" onKeyDown={onKeyDown}>
+        {TABS.map((tab) => (
           <button
-            key={group.id}
+            key={tab.id}
+            ref={(el) => (tabRefs.current[tab.id] = el)}
+            id={`wk-tab-${tab.id}`}
             type="button"
             role="tab"
-            aria-selected={group.id === activeId}
-            className={`proj-tab${group.id === activeId ? ' is-active' : ''}`}
-            onClick={() => selectTab(group.id)}
+            aria-selected={tab.id === active}
+            aria-controls="wk-panel"
+            tabIndex={tab.id === active ? 0 : -1}
+            className="wk-tab"
+            onClick={() => select(tab.id)}
           >
-            {group.label} <span className="proj-tab-count">({group.items.length})</span>
+            {tab.label} <span className="wk-count">{tab.count}</span>
           </button>
         ))}
       </div>
 
-      {/* The same card as the service-page proof grids (components/
-          ProjectCard.jsx), so a project looks the same wherever it is
-          met. The lead project goes wide; the rest pair up beneath it.
-          Each card's meta row carries its number and its truth label
-          (illustrated, real screens, recorded test run or made-up
-          business); the label never sits on the picture. */}
-      <ul className="pc-showcase">
-        {list.map((project, i) => (
-          <li key={project.slug}>
-            <ProjectCard
-              card={projectCard(project.slug)}
-              as="h2"
-              layout={i === 0 ? 'wide' : undefined}
-              showIndex
-              metrics={(project.metrics || []).slice(0, 2)}
-            />
-          </li>
-        ))}
-        {/* The phone-only rehook, after the 2nd card of whichever tab is
-            showing: "never invent content" stays intact (it says nothing
-            about the projects, only points at /start). */}
-        {phone && list.length > 2 && (
-          <li className="pc-rehook" key="rehook">
-            <p className="pc-rehook-q">Want one like this for your business?</p>
-            <p className="pc-rehook-body">Pick website, software or AI and see what it starts at.</p>
-            <Link
-              to="/start"
-              className="pc-rehook-link"
-              onClick={() => track('cta_click', { placement: 'projects-mid' })}
+      <div className="wk-grid" id="wk-panel" role="tabpanel" aria-labelledby={`wk-tab-${active}`}>
+        {rows.map((row, r) =>
+          row.kind === 'feature' ? (
+            <FeatureRow key={row.items[0].id} row={row} eager={r === 0} />
+          ) : (
+            <div
+              key={row.items[0].id}
+              className="wk-line-row"
+              style={{ '--sum': row.items.reduce((n, item) => n + aspectOf(item.media), 0) }}
             >
-              Start here <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </li>
+              {row.items.map((item) => (
+                <WorkTile key={item.id} item={item} eager={r === 0} />
+              ))}
+            </div>
+          )
         )}
-      </ul>
+      </div>
 
-      {/* After the proof, the rehook with context: no dead end at the
-          bottom of the list. One primary ("Get started"), the call
-          second (components/FunnelCta.jsx). */}
-      <section className="case-cta projects-cta" aria-labelledby="projects-cta-title">
+      <section className="case-cta projects-cta wk-close" aria-labelledby="projects-cta-title">
         <h2 className="case-cta-title" id="projects-cta-title">
           Want one of these for your business?
         </h2>
         <p className="case-cta-body">
-          Pick a website, software or AI and answer a few plain questions. You see, on the spot, what
-          fits and what it starts at. Not sure which? The free AI check is there too. Then you know what
-          to build, what it costs and the date it goes live.
+          Pick a website, software or AI and answer a few plain questions. You see what fits and what
+          it starts at.
         </p>
         <div className="case-cta-actions">
           <StartCta placement="projects-close" />
@@ -145,5 +109,36 @@ export default function ProjectsPage() {
         </div>
       </section>
     </section>
+  )
+}
+
+/* One big tile and two small ones. The big one is first, or last when the
+   row is mirrored, so reading and tab order match what is on screen. */
+function FeatureRow({ row, eager }) {
+  const big = row.mirrored ? row.items[2] : row.items[0]
+  const small = row.mirrored ? row.items.slice(0, 2) : row.items.slice(1)
+  const style = {
+    '--ab': aspectOf(big.media),
+    '--a1': aspectOf(small[0].media),
+    '--a2': aspectOf(small[1].media)
+  }
+  const bigTile = (
+    <div className="wk-big">
+      <WorkTile item={big} eager={eager} />
+    </div>
+  )
+
+  return (
+    <div className="wk-feature-row">
+      <div className={`wk-feature${row.mirrored ? ' wk-mirrored' : ''}`} style={style}>
+        {!row.mirrored && bigTile}
+        <div className="wk-stack">
+          {small.map((item) => (
+            <WorkTile key={item.id} item={item} eager={eager} />
+          ))}
+        </div>
+        {row.mirrored && bigTile}
+      </div>
+    </div>
   )
 }

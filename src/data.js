@@ -1,3 +1,5 @@
+import { billTracker } from './bill-tracker.js'
+
 /* ------------------------------------------------------------------
    REAL SCREENSHOTS — still the largest gap on this site.
 
@@ -53,14 +55,14 @@ export const images = {
    the stale copy while revalidating), so a returning visitor would keep
    seeing the old films. Change this whenever scripts/render-videos.sh
    output is committed. */
-export const FILM_V = '?v=2026-10-09b'
+export const FILM_V = '?v=2026-12-25'
 
 /* Project covers: one designed picture per project card, rendered from
    scripts/covers/ by scripts/render-covers.mjs into public/covers/. Each
    says what it is in its corner tag (words from a real test run, an
    illustration with no client data, or a made-up business). Bump this
    after a re-render. */
-export const COVER_V = '?v=2026-10-09'
+export const COVER_V = '?v=2026-12-25'
 
 /* ------------------------------------------------------------------
    PRODUCT FILMS — rendered from remotion/ by scripts/render-videos.sh.
@@ -114,6 +116,8 @@ export const films = {
   },
   'lead-research': {
     kind: 'real',
+    /* The first capture showed real firms, so its screens were redrawn. */
+    note: 'A walkthrough of the working demo. The screens are redrawn with made-up firms.',
     sound: true,
     src: `/videos/lead-research-v3.mp4${FILM_V}`,
     poster: `/videos/posters/lead-research.jpg${FILM_V}`,
@@ -308,7 +312,7 @@ export const screenTour = [
 export const heroReel = {
   src: `/videos/hero-reel.mp4${FILM_V}`,
   poster: `/videos/posters/hero-reel.jpg${FILM_V}`,
-  caption: 'A shared inbox, a consent signer and a lead research tool, real screens from the running apps.'
+  caption: 'A shared inbox, a consent signer and a lead research tool: three working demos, shown with made-up data.'
 }
 
 /* The home hero's two lines (site.headline). Pick pending: Aniket is
@@ -393,7 +397,7 @@ export const brand = {
     ['Every follow-up ', 'sent', '.']
   ],
   lede: 'By AI, checked by a person, on accounts you own. For clinics, studios, coaching and agencies with 2 to 30 staff.',
-  methodTitle: ['How it works.', 'The way it really went for our first clients.'],
+  methodTitle: ['How it works.', 'The same four steps every time.'],
   method: [
     { index: '01', title: 'Map', text: 'One working session. We walk your day from the first message to the last invoice and write down where time and money leak.' },
     { index: '02', title: 'Build', text: 'The whole flow, not one tool. Bookings, replies, reminders, notes and invoices in one system. Live by a date in writing.' },
@@ -816,7 +820,7 @@ export const projects = [
     tagline: 'The system an eleven-therapist clinic runs its whole day on: client records, bookings and an AI that writes up session notes.',
     year: '2025–26',
     summary:
-      'Three apps working as one for a mental-health clinic with many therapists: the staff app the team runs its day on (tasks, client records, bookings, consent forms), the online forms clients fill in, and a companion app for clients. Each installs like a normal app, sends notifications, and keeps client records on a private server the public can never reach.',
+      'Three apps working as one for a mental-health clinic with many therapists: the staff app the team runs its day on (tasks, client records, bookings, consent forms), the online forms clients fill in, and a companion app for clients. Each installs like a normal app, sends notifications, and keeps client records on a private server that checks every request.',
     metrics: [
       { n: '1,200+', label: 'client records managed day to day' },
       { n: '11', label: 'therapists on one system' },
@@ -878,15 +882,11 @@ export const projects = [
     decisions: [
       {
         title: 'The AI is checked, never blindly trusted',
-        text: 'Both the transcript and the note are checked before anyone sees them. Once the AI tried to write a heart-health report for a patient who did not exist; the checks caught it, and no therapist ever saw it.'
+        text: 'Both the transcript and the note are checked before anyone sees them. If something does not read as a proper note, it is rejected and the therapist is told.'
       },
       {
         title: 'The riskiest feature is deliberately not built yet',
         text: 'The client app has no AI chat coach yet, on purpose. A chatbot talking to someone in a moment of crisis needs crisis detection in front of every reply, wording reviewed by a clinician, and a clear answer to who responds when someone reaches out at 2am. Until then, the Help button links to live 24/7 support meetings.'
-      },
-      {
-        title: 'Built to cost almost nothing to run',
-        text: 'The whole system fits inside free hosting plans. New features are added to what already exists instead of adding new paid pieces, so the clinic is not paying a monthly bill for its software.'
       },
       {
         title: 'Client records never sit on a phone or laptop',
@@ -1032,6 +1032,7 @@ export const projects = [
     outcomeNote:
       'Module, session, step and check-point counts are real counts from the build. Everything else describes how the platform is designed: a fair picture, not a measured result.'
   },
+  billTracker,
   {
     index: '03',
     slug: 'consent-signer',
@@ -1117,7 +1118,7 @@ export const projects = [
     outcome: [
       'The whole loop works: write, sign on a phone, seal and check. Shown, not just described',
       'Tampering is caught: changing a sealed document flips the public check from genuine to changed',
-      'The first project on this site shown with real screens from the running app rather than a drawing'
+      'Shown here with screens from the running app rather than a drawing'
     ],
     outcomeNote:
       'This signer is a working demo I built myself, not a client project, so there are no usage numbers: there are no users yet. The counts above describe what was built. The screens are from the running app.'
@@ -1285,12 +1286,12 @@ export const projects = [
       }
     ],
     outcome: [
-      'The reading is real: paste a live website and it is read on the spot. The sample leads came from real public websites, with the emails swapped for placeholders',
+      'The reading is real: paste a live website and it is read on the spot. The firms in these pictures are made up',
       'Leads sort by how easy they are to reach, so the list is useful the moment it is built',
       'The whole list downloads as a spreadsheet, which is the real job of a research tool'
     ],
     outcomeNote:
-      'This research tool is a working demo I built myself, not a client project. It reads only public pages and works best on sites that publish their details for search engines; the counts describe what was built. The screens are from the running app.'
+      'This research tool is a working demo I built myself, not a client project. It reads only public pages and works best on sites that publish their details for search engines; the counts describe what was built. The screens follow the tool’s layout, redrawn with made-up firms.'
   },
   /* The three n8n assistants (2026-09-30). Every sentence below comes from
      n8n/demos/<slug>/README.md and test-log.md; nothing is added. They have
@@ -2096,13 +2097,14 @@ export const services = [
     /* The service door's picture (components/ServiceDoor.jsx), rendered from
        scripts/covers/service-software.html. */
     cover: { src: `/covers/service-software.png${COVER_V}`, alt: 'Illustration of how it works: three spreadsheets, WhatsApp threads and paper forms become one system with clients, bookings and payments in one place.' },
-    proofHead: ['Two platforms in real use.', 'Three working tools, plus demo screens.'],
+    proofHead: ['One platform in daily use.', 'One in pre-launch, plus working tools.'],
     proof: [
       {
         slug: 'therapist-pwa',
         note: 'Three apps working as one for an eleven-therapist clinic: the staff app the team runs its day on (tasks, client records, bookings, consent forms), the online forms clients fill in, and a companion app for clients.'
       },
       'care-journey',
+      'bill-tracker',
       'consent-signer',
       'shared-inbox',
       'lead-research',
@@ -2330,7 +2332,7 @@ export const faq = [
   },
   {
     q: 'Is client data safe?',
-    a: 'Client records stay on your own accounts, and each person only sees what they are allowed to see: the lock is real, not just a hidden button. The clinic system on this site keeps its client records on a private server the public can never reach.'
+    a: 'Client records stay on your own accounts, and each person only sees what they are allowed to see: the lock is real, not just a hidden button. The clinic system on this site keeps its client records on a private server that checks every request.'
   }
 ]
 
@@ -2339,7 +2341,7 @@ export const footerMenu = [
   { label: 'Websites', to: '/websites' },
   { label: 'Software', to: '/software' },
   { label: 'AI', to: '/ai' },
-  { label: 'Projects', to: '/projects' },
+  { label: 'Work', to: '/projects' },
   { label: 'About', to: '/about' },
   { label: 'Get in touch', to: '/contact' },
   { label: 'Privacy', to: '/privacy' }

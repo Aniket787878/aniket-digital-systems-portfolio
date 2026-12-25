@@ -34,7 +34,8 @@ const GROUPS = [
     head: 'Client platforms',
     note: 'Built for a client. Shown as illustrations, because the real screens hold client records.'
   },
-  { key: 'real', head: 'Working demos', note: 'Working builds, tested for real. Each cover quotes a real test run; the real screens are in the case study.' },
+  { key: 'live', head: 'In use', note: 'Built for a business owner. The real screens, filled with made-up bills.' },
+  { key: 'real', head: 'Working demos', note: 'Working builds, shown with made-up data. The case study has the screens.' },
   { key: 'demo', head: 'Demo screens', note: 'Designed screens for a made-up business. Not built.' }
 ]
 

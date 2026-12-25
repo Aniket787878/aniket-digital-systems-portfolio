@@ -5,6 +5,18 @@ twice (PRs #14, #15), rebuilt in his own saffron (bhagwa) brand instead of
 Stage's lavender. Shared by the site (`src/`) and the films (`remotion/`),
 so a video and the page it sits on read as one product.
 
+## One light (2026-12-25)
+
+The look of the work-first pages (home, `/projects`, `/about`); spec in
+`docs/work/work-first/spec.md`. Where it differs from what follows, it wins.
+
+- Near-black ground and the saffron stream.
+- One moving thing per screen.
+- No glow on cards.
+- Saffron only on the main button, the selected tab and the one serif word.
+- Big, readable, full-colour pictures with short captions.
+- Polished, calm, premium. Never a wall of cards or tags.
+
 ## Whose taste this is
 
 Not one app website copied. The system is built from how Aniket works and
@@ -27,13 +39,14 @@ what he has approved:
 
 ## Principles
 
-1. **Two grounds.** A dark dusk ground for the cinematic moments (hero, work,
-   closing CTA, footer) and a warm light ground for the explaining (how I
-   work, services, process, FAQ). The switch itself is part of the rhythm.
-2. **One family, light weights.** Inter only. Headings at 500, never bold;
-   tight tracking does the work. Big type is calm, not loud.
-3. **Saffron is punctuation.** Buttons, the active step, a tick, a wire. Never
-   a full-bleed fill behind copy.
+1. **Grounds.** The work-first pages stay on the near-black ground from top to
+   bottom. Pages not yet redone alternate it with a warm light ground for the
+   explaining bands.
+2. **One family, light weights.** Inter, plus one accent word set in a serif
+   (Instrument Serif italic 400, peach). Headings at 500, never bold; tight
+   tracking does the work. Big type is calm, not loud.
+3. **Saffron is punctuation.** The main button, the selected tab, the serif
+   word. Never a full-bleed fill behind copy.
 4. **Proof is the picture.** Real product films and schematics carry the
    visual weight; decoration only frames them.
 5. **Motion explains.** Every animation shows a mechanism (a wire drawing,
@@ -55,7 +68,7 @@ what he has approved:
 | `--muted` | `#9a958f` | secondary text on night |
 | `--accent` | `#f5871e` | saffron |
 | `--accent-deep` | `#b8560a` | saffron text on paper (4.7:1) |
-| `--peach` | `#ffc89a` | tinted second headline line on night |
+| `--peach` | `#ffc89a` | the serif accent word on night |
 | `--accent-tint` | `#fbe6d2` | saffron panels on paper |
 | Dusk gradient | `#0b0b0c → #1d1109 → #5a2a0c → #c8661c → #f7a55a` | hero sky, top to horizon |
 
@@ -66,8 +79,9 @@ Radii: 999 (pills) · 24 (panels) · 16 (cards) · 12 (media).
 
 ## Components
 
-- **Floating pill nav**: dark, centred, logo mark, links, saffron "Let's talk".
-- **Pill label**: icon + word, tinted background, above every section heading.
+- **Floating pill nav**: dark, centred, logo mark, links, saffron "Get started".
+- **Pill label**: icon + word, tinted background, above section headings on the
+  two-ground pages. `/about` goes without.
 - **Tick list**: saffron filled circle with a white check.
 - **Panel**: a soft saffron-tinted rounded field with a white (or night) card
   floating on it, holding a film, a schematic or a flow.
@@ -77,12 +91,7 @@ Radii: 999 (pills) · 24 (panels) · 16 (cards) · 12 (media).
 ## Motion
 
 - Ease: `cubic-bezier(0.22, 1, 0.36, 1)`; durations 0.6 to 0.9s.
-- Hero: words blur-in with stagger; three mountain layers parallax on scroll;
-  the product card rises and the front ridge overlaps it.
-- Statement: words brighten from 20% to 100% as they scroll past.
-- Process: sticky; the active step follows scroll position.
+- Home hero: the stage. The headline beside real work in a large frame, type
+  tabs under it, the saffron stream behind.
 - Flow: wires draw (stroke-dashoffset) and pulses travel along them.
 - Numbers count up once in view.
-- Product tour: pinned; a scroll-driven camera over the real 2x captures.
-  Each beat goes wide and tilted, pushes in to a saffron-edged spotlight,
-  shows a callout, then pulls back out; screens swap on the wide frame.

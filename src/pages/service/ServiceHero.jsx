@@ -36,7 +36,7 @@ const STAKES = {
   ai: 'The questions arrive at night. The desk opens at nine.'
 }
 const REHOOK = {
-  websites: 'Five real sites, built to show the range',
+  websites: 'Five concept sites, built to show the range',
   software: 'Take it apart: what sits under one screen',
   ai: 'Watch one whole day at the front desk'
 }

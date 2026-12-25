@@ -1,0 +1,422 @@
+/* The home page between the first screen and the close: the work grid,
+   services, who you deal with, how it works and the four questions.
+   One ground, plain type, big pictures. */
+
+.wf-home {
+  background: var(--night);
+  color: var(--ink);
+}
+
+.wf-band {
+  position: relative;
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+.wf-work {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.wf-band + .wf-band,
+.wf-faq {
+  border-top: 1px solid var(--line);
+}
+
+.wf-h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+
+.wf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.35em;
+}
+
+.wf-link:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.wf-link:focus-visible,
+.wf-tile:focus-visible,
+.wf-svc-link:focus-visible,
+.wf-q:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- work grid ---------- */
+
+.wf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-grid > li {
+  min-width: 0;
+}
+
+.wf-tile {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  color: var(--ink);
+}
+
+.wf-tile:hover {
+  color: var(--ink);
+}
+
+.wf-tile-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--night-2);
+}
+
+/* Drawn over the picture, so a dark screen still has an edge. */
+.wf-tile-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.wf-tile-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s var(--ease, ease);
+}
+
+.wf-tile:hover img {
+  scale: 1.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-tile-media img {
+    transition: none;
+  }
+
+  .wf-tile:hover img {
+    scale: 1;
+  }
+}
+
+/* The first tile's picture is 16:9 and has words near its edges. */
+.wf-grid > li:first-child .wf-tile-media {
+  aspect-ratio: 16 / 9;
+}
+
+.wf-tile-title {
+  margin-top: 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.wf-tile-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.wf-more {
+  margin: 1.25rem 0 0;
+}
+
+@media (min-width: 700px) {
+  .wf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wf-grid > li:first-child,
+  .wf-grid > li:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wf-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .wf-grid > li,
+  .wf-grid > li:first-child,
+  .wf-grid > li:last-child:nth-child(even) {
+    grid-column: span var(--span);
+  }
+
+  /* A row of two shares one height, so 7 and 5 columns line up. */
+  .wf-grid > .wf-grid-two .wf-tile-media,
+  .wf-grid > .wf-grid-one .wf-tile-media {
+    aspect-ratio: auto;
+    height: clamp(16rem, 29vw, 24.25rem);
+  }
+}
+
+/* ---------- services ---------- */
+
+.wf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wf-services .currency-toggle {
+  margin: 0;
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.wf-services .currency-toggle button {
+  min-height: 44px;
+  min-width: 4.5rem;
+  color: var(--muted);
+}
+
+.wf-services .currency-toggle button.is-on {
+  background: var(--ink);
+  color: var(--night);
+}
+
+.wf-svc {
+  display: grid;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.wf-svc li + li {
+  border-top: 1px solid var(--line);
+}
+
+.wf-svc-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  min-height: 44px;
+  padding-block: 1.1rem;
+  color: var(--ink);
+}
+
+.wf-svc-link:hover {
+  color: var(--ink);
+}
+
+.wf-svc-name {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.wf-svc-from {
+  grid-column: 1;
+  color: var(--muted);
+}
+
+.wf-svc-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--muted);
+  font-size: 1.25rem;
+  transition: translate 0.25s var(--ease, ease);
+}
+
+.wf-svc-link:hover .wf-svc-arrow {
+  color: var(--ink);
+  translate: 4px 0;
+}
+
+@media (min-width: 768px) {
+  .wf-svc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .wf-svc li + li {
+    border-top: 0;
+  }
+}
+
+/* ---------- who you deal with ---------- */
+
+.wf-who-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.wf-who-photo {
+  display: block;
+  width: min(12rem, 60%);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.wf-who-name {
+  display: flex;
+  flex-direction: column;
+  margin: 1.25rem 0 0;
+}
+
+.wf-who-name strong {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.wf-who-name span {
+  color: var(--muted);
+}
+
+.wf-who-line {
+  margin: 0.75rem 0 0.25rem;
+  max-width: 40ch;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 700px) {
+  .wf-who-grid {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .wf-who-photo {
+    width: 14rem;
+  }
+}
+
+/* ---------- how it works ---------- */
+
+.wf-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-steps li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.wf-step-num {
+  color: var(--muted);
+  font: 0.75rem var(--font-mono);
+}
+
+.wf-steps h3 {
+  margin: 0.35rem 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.wf-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.wf-guarantee {
+  margin: 2rem 0 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 640px) {
+  .wf-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .wf-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- four questions ---------- */
+
+.wf-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.wf-qa {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-qa li {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.wf-qa li:first-child {
+  border-top: 1px solid var(--line-strong);
+}
+
+.wf-qa h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.wf-q {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 1.0625rem var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wf-q-icon {
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.wf-a p {
+  margin: 0;
+  padding-bottom: 1.25rem;
+  max-width: 68ch;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+@media (min-width: 900px) {
+  .wf-faq-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 3rem;
+  }
+}

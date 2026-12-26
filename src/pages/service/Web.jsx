@@ -56,13 +56,22 @@ const QUESTIONS = [
   ['What does the AI assistant do, if I add one?', 'It answers from your own information. When a person is needed, it hands over on WhatsApp or email with a short summary.']
 ]
 
-/* A demo's picture. Until the file exists it is a plain tinted box. */
+/* A demo's picture: its own phone screen on a phone, where the laptop one is
+   too small to read. A plain tinted box if the file is missing. */
 function Shot({ item }) {
   const [gone, setGone] = useState(false)
   const { src, alt, w, h } = item.media
+  const [phone, pw, ph] = item.phone
   return (
     <Link className="frame pc" to={item.to} tabIndex={-1}>
-      <span className="box">{!gone && <img src={src} alt={alt} width={w} height={h} loading="lazy" onError={() => setGone(true)} />}</span>
+      <span className="box" style={{ '--phone': pw / ph }}>
+        {!gone && (
+          <picture>
+            <source media="(max-width: 600px)" srcSet={phone} width={pw} height={ph} />
+            <img src={src} alt={alt} width={w} height={h} loading="lazy" onError={() => setGone(true)} />
+          </picture>
+        )}
+      </span>
     </Link>
   )
 }

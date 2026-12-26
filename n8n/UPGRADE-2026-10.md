@@ -1,7 +1,7 @@
 # n8n upgrade, October 2026: lead temperature and follow-ups
 
-Reference design only. **Nothing here is deployed.** The live workflows keep
-running unchanged until Aniket imports these by hand. Based on
+The lead intake (v2) **is live since 2026-10-09**; the follow-ups workflow is not installed
+(checked in n8n on 2026-12-26). Based on
 `docs/outreach/2026-10-09-funnel-strategy.md` (sections 2 and 4).
 
 **Rule: WhatsApp only as click-to-chat links (`wa.me`).** No workflow here
@@ -22,7 +22,7 @@ sends the original fields, unchanged, plus:
 | `utm_source`, `utm_medium`, `utm_campaign` | `li`, `social`, `oct-outreach` | From the first page of the visit; `?src=` counts as `utm_source` |
 | `landing_page` | `/websites?src=li` | First page of the visit |
 
-The live v1 workflow ignores these, so nothing breaks before the upgrade.
+v1 ignored these; v2 files them in their own columns.
 
 **Lead temperature** (strategy section 4):
 

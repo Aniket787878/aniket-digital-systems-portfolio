@@ -63,6 +63,11 @@
     .line { font-size: 17px; }
   }
 }
+@media (max-width: 600px) {
+  .work {
+    .frame { aspect-ratio: var(--ar-p, var(--ar-s, var(--ar))); }
+  }
+}
 
 /* ---------- /projects/:slug ---------- */
 .case {

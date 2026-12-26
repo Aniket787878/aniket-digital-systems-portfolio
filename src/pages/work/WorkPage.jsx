@@ -34,7 +34,7 @@ function Piece({ item, first }) {
   const { media } = item
   return (
     <Link to={item.to} className="piece">
-      <Frame src={item.tile || [media.src, media.w, media.h]} small={item.small} ar={item.ar} alt={media.alt} eager={first} />
+      <Frame src={item.tile || [media.src, media.w, media.h]} small={item.small} phone={item.phone} ar={item.ar} alt={media.alt} eager={first} />
       <span className="cap">
         <h2>{item.title}</h2>
         <span className="line">{item.line}</span>

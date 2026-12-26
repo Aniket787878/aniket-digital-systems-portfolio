@@ -7,6 +7,8 @@
    media   { kind: 'image' | 'video', src, poster, alt, w, h }
    tile    /projects only: the part of the screen that matters, [src, w, h],
            with `small` the same for a phone. Without them `media` is shown.
+   phone   a demo's own phone screen, up to 600px wide, where the laptop one
+           is too small to read (scripts/render-demo-phones.cjs)
    ar      /projects only: the shape of the frame, when not the picture's own
    to      the page the piece opens. A reel has none: it plays in place.
 
@@ -46,6 +48,7 @@ export const work = [
     id: 'clinic-booking', type: 'websites', areas: ['websites'], use: false,
     title: 'Clinic website', line: 'Three questions, then the right free time.', status: 'Demo. Made-up clinic.',
     media: image('/work/demo-clinic.webp', 'The clinic website demo: free appointment times that match the visitor’s answers.', 1920, 1200),
+    phone: ['/work/demo-clinic-s.webp', 780, 832],
     to: '/demos/clinic-booking'
   },
   {
@@ -59,12 +62,14 @@ export const work = [
     id: 'client-portal', type: 'websites', areas: ['websites', 'ai'], use: false,
     title: 'Client portal', line: 'Clients see what is missing, and send it by phone.', status: 'Demo. Made-up firm.',
     media: image('/work/demo-portal.webp', 'The client portal demo: a checklist of papers beside a paper being read.', 1920, 1200),
+    phone: ['/work/demo-portal-s.webp', 780, 832],
     to: '/demos/client-portal'
   },
   {
     id: 'instant-estimate', type: 'websites', areas: ['websites'], use: false,
     title: 'Instant estimate', line: 'Pick the things. See the van, the crew and the hours.', status: 'Demo. Made-up firm.',
     media: image('/work/demo-estimate.webp', 'The instant estimate demo: a van filling up as items are added.', 1920, 1200),
+    phone: ['/work/demo-estimate-s.webp', 780, 696],
     to: '/demos/instant-estimate'
   },
   {

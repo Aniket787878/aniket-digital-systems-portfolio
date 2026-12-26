@@ -22,8 +22,7 @@ npm run lint     # eslint, must stay clean
 ## Stack
 
 React 18 · Vite 5 · React Router 6 · Inter + Archivo (fontsource) · Lenis · no backend.
-**Adding a runtime dependency needs a reason.** `three`, `@react-three/*` and
-`string-tune` are still in `package.json`; nothing in `src/` imports them.
+**Adding a runtime dependency needs a reason.**
 
 `remotion/` renders films into `public/videos/`; the site shows none of them
 now ([docs/films.md](docs/films.md), `remotion/CLAUDE.md`).

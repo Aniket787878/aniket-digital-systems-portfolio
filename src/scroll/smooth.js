@@ -13,7 +13,7 @@
    - only the mouse wheel / trackpad is smoothed. Keys, the scrollbar, find
      in page and touch all stay native: Lenis drives window.scrollY itself,
      it never moves the page with a transform, so position: sticky, Motion's
-     useScroll and StringTune's scroll reading all see the real scroll.
+     useScroll and the sky all see the real scroll.
 */
 import { REDUCED } from './reduced.js'
 

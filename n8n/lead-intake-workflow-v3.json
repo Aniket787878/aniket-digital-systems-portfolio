@@ -1,0 +1,811 @@
+{
+  "name": "Portfolio lead intake v3 (table first, Sheets + Gmail, Telegram alarm)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-leads",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "4cfe1b0a-e2c3-431d-8db7-615fd560a3b0",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "6acfde6e-557e-4a1d-9af2-0314f986ae7c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6583e1df-707d-48e8-b4fa-574dc8004f51",
+              "name": "Submitted At",
+              "value": "={{ $json.body.submitted_at || $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "0e968f40-de32-4df7-8732-31368d7a1476",
+              "name": "Name",
+              "value": "={{ ($json.body.name || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "d19b3ba7-cdb8-4c4c-9b3b-f2027eb56953",
+              "name": "Email",
+              "value": "={{ ($json.body.email || '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "429f6dbc-1454-473c-ade0-f14893fa0327",
+              "name": "Company",
+              "value": "={{ ($json.body.company || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "480fd03a-395e-48ae-b1bc-21ba27e4eb03",
+              "name": "Workflow",
+              "value": "={{ ($json.body.workflow_broken || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "cffa7cce-bbdf-4c32-9a44-83b73ff9f146",
+              "name": "Budget",
+              "value": "={{ $json.body.budget_band || 'not_sure' }}",
+              "type": "string"
+            },
+            {
+              "id": "bc986701-52d0-43e3-b90b-18e24a392c67",
+              "name": "Source",
+              "value": "={{ $json.body.source || 'direct' }}",
+              "type": "string"
+            },
+            {
+              "id": "9e4be1be-d87f-4ae4-b38c-f64870569ca6",
+              "name": "Stage",
+              "value": "New",
+              "type": "string"
+            },
+            {
+              "id": "7c1f3a52-9d4e-4b8a-a1f6-2e5d8c9b0f13",
+              "name": "Service",
+              "value": "={{ $json.body.service || 'not_sure' }}",
+              "type": "string"
+            },
+            {
+              "id": "9fec2437-f779-4795-99cc-30487fa76f6e",
+              "name": "Phone",
+              "value": "={{ ($json.body.phone || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "9fc1fb81-91a9-4d41-a5c1-6920f54157b1",
+              "name": "Timing",
+              "value": "={{ ($json.body.timing || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "52e8b46e-efcd-439c-a00a-0b793e94798d",
+              "name": "Package",
+              "value": "={{ ($json.body.package || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "848354c1-d41f-43e7-8382-99ff3b81795e",
+              "name": "Lead temp",
+              "value": "={{ ['hot','warm','cold'].includes(($json.body.lead_temp || '').toLowerCase()) ? $json.body.lead_temp.toLowerCase() : 'warm' }}",
+              "type": "string"
+            },
+            {
+              "id": "914f5a85-1289-4263-9251-348185a3eb98",
+              "name": "UTM source",
+              "value": "={{ ($json.body.utm_source || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1523d696-466c-47f7-b017-b121bc685899",
+              "name": "UTM campaign",
+              "value": "={{ [($json.body.utm_campaign || '').trim(), ($json.body.utm_medium || '').trim()].filter(Boolean).join(' / ') }}",
+              "type": "string"
+            },
+            {
+              "id": "f0a366cd-3007-4919-a9de-3bc98d989f81",
+              "name": "Landing page",
+              "value": "={{ ($json.body.landing_page || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "b8a1bc6c-7c87-4ed8-a09d-c33bf2ba757d",
+              "name": "Follow-ups sent",
+              "value": "0",
+              "type": "string"
+            },
+            {
+              "id": "78004568-c12e-4dbc-9a24-3d55c64fb217",
+              "name": "Last follow-up",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0899192d-2d6e-430e-8af6-4b802d8e5bca",
+      "name": "Clean fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "df095456-5b9e-4a3e-a1bf-82eaefad042d",
+              "leftValue": "={{ $json.Name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cd47ba3c-bacc-40a7-ab9d-949f4b9aabdb",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "32ae92ba-7576-4378-a30c-dad30e36c170",
+              "leftValue": "={{ $json.Workflow.length }}",
+              "rightValue": 20,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f82934c0-0322-4ebe-a398-ee04503002f2",
+      "name": "Validate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\":400,\"error\":\"missing_required_fields\"}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "0f274575-bf23-48fc-9bb6-e20fbc7420a7",
+      "name": "Reject 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "portfolio_leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "SubmittedAt": "={{ $json['Submitted At'] }}",
+            "Name": "={{ $json['Name'] }}",
+            "Email": "={{ $json['Email'] }}",
+            "Company": "={{ $json['Company'] }}",
+            "Workflow": "={{ $json['Workflow'] }}",
+            "Budget": "={{ $json['Budget'] }}",
+            "Source": "={{ $json['Source'] }}",
+            "Stage": "={{ $json['Stage'] }}",
+            "Service": "={{ $json['Service'] }}",
+            "Phone": "={{ $json['Phone'] }}",
+            "Timing": "={{ $json['Timing'] }}",
+            "Package": "={{ $json['Package'] }}",
+            "LeadTemp": "={{ $json['Lead temp'] }}",
+            "UtmSource": "={{ $json['UTM source'] }}",
+            "UtmCampaign": "={{ $json['UTM campaign'] }}",
+            "LandingPage": "={{ $json['Landing page'] }}",
+            "FollowUpsSent": "={{ $json['Follow-ups sent'] }}",
+            "LastFollowUp": "={{ $json['Last follow-up'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "SubmittedAt",
+              "displayName": "SubmittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow",
+              "displayName": "Workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Stage",
+              "displayName": "Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timing",
+              "displayName": "Timing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Package",
+              "displayName": "Package",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LeadTemp",
+              "displayName": "LeadTemp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UtmSource",
+              "displayName": "UtmSource",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UtmCampaign",
+              "displayName": "UtmCampaign",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LandingPage",
+              "displayName": "LandingPage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FollowUpsSent",
+              "displayName": "FollowUpsSent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LastFollowUp",
+              "displayName": "LastFollowUp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5c80143b-87f7-48a6-9ebd-b9532aaf5ee7",
+      "name": "Save to table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// The table returns its own row; the sheet needs the cleaned fields again.\nreturn [{ json: $('Clean fields').first().json }];\n"
+      },
+      "id": "f858ef75-52f8-440d-936a-ac0bd64ff8a5",
+      "name": "Restore fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEET_ID",
+          "mode": "id",
+          "cachedResultName": "Portfolio leads"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name",
+          "cachedResultName": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets (aniket.html@gmail.com)"
+        }
+      },
+      "id": "59adec4a-4109-42d7-be67-208525d956ec",
+      "name": "Add to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {},
+      "id": "90252cd0-8254-4b57-b328-388de751745e",
+      "name": "Sheet failed",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// A saved table row has an id. A failed sheet save passes through \"Sheet failed\".\nconst tableOk = Boolean($('Save to table').first().json.id);\nconst sheetOk = !$('Sheet failed').isExecuted;\nreturn [{ json: { tableOk, sheetOk, stored: tableOk || sheetOk } }];\n"
+      },
+      "id": "8a1afbd6-7a0a-46f6-a480-f1057412c24c",
+      "name": "Check stores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.stored ? { status: 'ok' } : { status: 500, error: 'not_saved' }) }}",
+        "options": {
+          "responseCode": "={{ $json.stored ? 200 : 500 }}"
+        }
+      },
+      "id": "d9fe83a0-dc2a-48c0-886c-2e280bdd05d2",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds the alert to Aniket and the reply to the person. Plain words only.\n// WhatsApp appears only as click-to-chat links (wa.me): nothing here sends one.\nconst SITE = 'https://aniket-portfolio-six-bice.vercel.app';\nconst ANIKET_WA = 'https://wa.me/919136582842';\n\nconst f = $('Clean fields').first().json;\nconst saved = $('Check stores').first().json;\nconst first = (f.Name || '').split(' ')[0] || 'there';\nconst temp = ['hot', 'warm', 'cold'].includes(f['Lead temp']) ? f['Lead temp'] : 'warm';\nconst service = (f.Service || '').toLowerCase();\nconst kind = ['websites', 'software', 'ai'].includes(service) ? service : 'general';\n\nconst about = {\n  websites: 'your website',\n  software: 'your software and systems',\n  ai: 'the repeat work you want AI to help with',\n  general: 'what you need'\n}[kind];\nconst replySubject = {\n  websites: 'Your one-page website plan',\n  software: 'Your one-page software plan',\n  ai: 'Your one-page AI plan',\n  general: 'Your one-page plan'\n}[kind];\n\n// The first three answers, shortened.\nconst recap = (f.Workflow || '').split('\\n').map((l) => l.trim())\n  .filter((l) => l && !l.startsWith('WhatsApp:') && !l.startsWith('Came from:'))\n  .slice(0, 3).map((l) => '- ' + l.slice(0, 200));\nconst recapText = recap.length ? 'Here is what you told me, in short:\\n' + recap.join('\\n') + '\\n\\n' : '';\n\nconst replyBody = [\n  'Hi ' + first + ',',\n  '',\n  'Thanks for telling me about ' + about + '.',\n  '',\n  recapText + 'I will send you a free one-page plan within 24 hours.',\n  '',\n  'If you want to add anything, reply to this email or message me on WhatsApp: ' + ANIKET_WA,\n  '',\n  'Aniket',\n  SITE\n].join('\\n');\n\n// One-tap WhatsApp reply to the person's own number, for Aniket.\nconst digits = (f.Phone || '').replace(/\\D/g, '');\nconst leadWa = digits.length >= 10\n  ? 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hi ' + first + ', Aniket here. Thanks for asking for a plan on my site. Is now a good time for a quick question?')\n  : '';\n\nconst places = [saved.tableOk && 'n8n table portfolio_leads', saved.sheetOk && 'Portfolio leads sheet'].filter(Boolean);\nconst savedLine = places.length\n  ? 'Saved in: ' + places.join(' and ') + '.'\n  : 'NOT SAVED in the table or the sheet. This email may be the only copy, and the visitor was shown an error.';\n\nconst alertSubject = '[' + temp.toUpperCase() + '] New lead: ' + f.Name + ' (' + f.Service + ')';\nconst alertBody = [\n  f.Name + ' <' + f.Email + '>',\n  'Lead temp: ' + temp.toUpperCase(),\n  leadWa ? 'Reply on WhatsApp (one tap): ' + leadWa : 'No WhatsApp number to link: reply by email (Reply-To is set).',\n  'Phone: ' + (f.Phone || 'not given'),\n  'Looking for: ' + f.Service,\n  'When: ' + (f.Timing || 'not asked'),\n  'Budget: ' + f.Budget,\n  'Company: ' + (f.Company || 'not given'),\n  'Source: ' + f.Source,\n  'UTM: ' + (f['UTM source'] || '-') + ' / ' + (f['UTM campaign'] || '-'),\n  'Landing page: ' + (f['Landing page'] || '-'),\n  '',\n  'Their answers:',\n  f.Workflow,\n  '',\n  temp === 'hot'\n    ? 'HOT: money is ready, wanted soon, number given. Reply yourself as soon as you can.'\n    : temp === 'warm'\n      ? 'WARM: reply yourself today.'\n      : 'COLD: no money set aside yet or no fixed date. Nothing else is sent by itself, so the plan and any follow-up are up to you.',\n  'The site promises a free one-page plan within 24 hours.',\n  savedLine\n].join('\\n');\n\nreturn [{ json: { ...f, _alertSubject: alertSubject, _alertBody: alertBody, _replySubject: replySubject, _replyBody: replyBody } }];\n"
+      },
+      "id": "3c083685-d958-4c83-a8d5-f6dfaf20ce28",
+      "name": "Compose messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "aniket.html@gmail.com",
+        "subject": "={{ $('Compose messages').first().json._alertSubject }}",
+        "emailType": "text",
+        "message": "={{ $('Compose messages').first().json._alertBody }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $('Compose messages').first().json.Email }}"
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail (aniket.html@gmail.com)"
+        }
+      },
+      "id": "035d46f4-73f8-4882-bd6b-a402a3d83946",
+      "name": "Alert Aniket",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2200,
+        200
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Compose messages').first().json.Email }}",
+        "subject": "={{ $('Compose messages').first().json._replySubject }}",
+        "emailType": "text",
+        "message": "={{ $('Compose messages').first().json._replyBody }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail (aniket.html@gmail.com)"
+        }
+      },
+      "id": "5da7d1e9-90d9-404c-b870-9a840e3c364a",
+      "name": "Auto-reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2420,
+        200
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Returns nothing when all is well, so the alarm node does not run.\n// The alarm text holds no personal details, only what failed and where to look.\nconst saved = $('Check stores').first().json;\nconst alert = $('Alert Aniket').first().json;\nconst reply = $('Auto-reply').first().json;\nconst alertOk = Boolean(alert.id);\nconst replyOk = Boolean(reply.id) && reply.id !== alert.id;\n\nif (saved.tableOk && saved.sheetOk && alertOk) return [];\n\nconst failed = [\n  !saved.tableOk && 'n8n table save',\n  !saved.sheetOk && 'Google Sheet save',\n  !alertOk && 'Gmail alert to you',\n  !replyOk && 'Gmail reply to the person'\n].filter(Boolean);\nconst places = [saved.tableOk && 'the n8n table portfolio_leads', saved.sheetOk && 'the Portfolio leads sheet'].filter(Boolean);\nconst where = places.length\n  ? 'The lead is SAFE in ' + places.join(' and ') + '.'\n  : alertOk\n    ? 'The lead is NOT in the table or the sheet. The alert email in your inbox has it. Copy it now.'\n    : 'The lead is NOT SAVED. Open execution ' + $execution.id + ' in n8n now and copy it.';\n\nreturn [{ json: { alarm: [\n  'ALARM: portfolio enquiry form',\n  'Failed: ' + failed.join(', '),\n  where,\n  'n8n execution: ' + $execution.id,\n  'If Google failed, sign in again under Credentials in n8n.'\n].join('\\n') } }];\n"
+      },
+      "id": "7e183667-9913-4468-ae81-0d54022c804e",
+      "name": "Alarm text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.alarm }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a47aec37-a623-40d9-abd8-6289ae3bafd8",
+      "name": "Telegram alarm",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2860,
+        200
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram (alarm bot)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "content": "## Lead intake v3: table first\n1. Save to the n8n table, then the sheet. Error 500 only if **both** fail.\n2. The visitor gets the answer, then the emails go out.\n3. Any save or alert failure sends a Telegram alarm (no Google, no personal details).\nInstall and roll back: n8n/UPGRADE-V3.md",
+        "width": 560,
+        "height": 220
+      },
+      "id": "c352c3fd-683e-477a-8c1e-7a026d680286",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Clean fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean fields": {
+      "main": [
+        [
+          {
+            "node": "Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate": {
+      "main": [
+        [
+          {
+            "node": "Save to table",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to table": {
+      "main": [
+        [
+          {
+            "node": "Restore fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore fields": {
+      "main": [
+        [
+          {
+            "node": "Add to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Check stores",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sheet failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet failed": {
+      "main": [
+        [
+          {
+            "node": "Check stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check stores": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond": {
+      "main": [
+        [
+          {
+            "node": "Compose messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose messages": {
+      "main": [
+        [
+          {
+            "node": "Alert Aniket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Aniket": {
+      "main": [
+        [
+          {
+            "node": "Auto-reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-reply": {
+      "main": [
+        [
+          {
+            "node": "Alarm text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alarm text": {
+      "main": [
+        [
+          {
+            "node": "Telegram alarm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {}
+}

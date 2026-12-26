@@ -97,13 +97,15 @@ export function pack(van, list, corners = CAB_FIRST, allOrNothing = false, alrea
     if (full.has(thing.type)) { left.push(thing); continue }
     let spot = null
     for (const [x, y, z] of points) {
-      if (x + thing.w > van.L || y + thing.h > van.H) continue
+      if (x + thing.w > van.L || y + thing.h > van.H || (y && !thing.light)) continue
       /* behind the near row, against the far wall first; else as asked */
       const wall = van.W - thing.d
       for (const depth of thing.far || already.length ? [wall, z] : z > wall ? [wall] : [z, wall]) {
-        const box = { ...thing, x, y, z: depth }
-        if (depth < 0 || depth > wall || !held(box, placed) || placed.some((p) => clash(box, p))) continue
-        spot = box
+        if (depth < 0 || depth > wall) continue
+        /* a small box to test with: copying the whole thing for every corner is slow */
+        const box = { x, y, z: depth, w: thing.w, h: thing.h, d: thing.d, light: thing.light }
+        if (placed.some((p) => clash(box, p)) || !held(box, placed)) continue
+        spot = { ...thing, x, y, z: depth }
         break
       }
       if (spot) break

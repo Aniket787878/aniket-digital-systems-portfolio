@@ -83,7 +83,7 @@ Shared parts of these three and About: `pages/service/parts.jsx` (`Actions`, `Pl
 | `whatsappPrefill` | the opening WhatsApp message for each place on the site |
 
 `src/work.js` holds `work` (every piece, in page order) and `workTypes` (the tabs).
-Each entry: `id`, `type`, `areas`, `use` (true only for something in real use), `title`, `line`, `status` (the truth label), `media`, optional `tile`, `small`, `ar`, and `to` (the page it opens; a reel has none).
+Each entry: `id`, `type`, `areas`, `use` (true only for something in real use), `title`, `line`, `status` (the truth label), `media`, optional `tile`, `small`, `ar`, `phone` (a demo's own phone screen, shown up to 600px wide; remake with `node scripts/render-demo-phones.cjs`), and `to` (the page it opens; a reel has none).
 
 | id | type | status | opens |
 |---|---|---|---|

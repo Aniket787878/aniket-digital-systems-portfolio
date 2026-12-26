@@ -13,8 +13,7 @@ import { site } from './data.js'
    `social` list follows — so check `hasWhatsApp` before laying out a
    row that would otherwise collapse to a single button.
 
-   The link component lives in components/WhatsAppCta.jsx; this file is
-   plain data so importing it never drags a component along.
+   This file is plain data, so importing it never drags a component along.
    ------------------------------------------------------------------ */
 
 /* wa.me wants digits only: country code first, no +, spaces or dashes.

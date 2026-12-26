@@ -41,9 +41,9 @@ flowchart LR
 
 ## Open to-do list
 
-- Send one real `/start` request and check it reaches the sheet and inbox. The tests answer the send locally, so this is not checked. The `source` value is now `start · <referrer>`.
-- Before importing the n8n v2 lead files (not live): sort leads on `service`, not on `source`, or every lead gets the general follow-up email.
-- Tidy code: unused packages (`three`, `@react-three/fiber`, `@react-three/drei`, `@fiddle-digital/string-tune`), public files the new site does not read, and old comments in `src/analytics.js`, `src/whatsapp.js` and `src/scroll/smooth.js`.
+- Reconnect both Google sign-ins in n8n (Sheets and Gmail; Aniket only), then send one more real `/start` request and check it reaches the sheet and inbox. The one sent on 2026-12-26 did not. Until then a visitor is told, and gets the WhatsApp and email buttons.
+- Safer lead workflow drafted, not installed: [n8n/UPGRADE-V3.md](../n8n/UPGRADE-V3.md) saves each lead in n8n first and warns by a route that is not Google.
+- 137 files in `public/` (about 60 MB) are not read by the site. 95 of them (18 MB) are named in `remotion/` or `scripts/`; 42 (42 MB, mostly old `-v3` films) are named nowhere. Deleting needs Aniket's yes.
 - Open PR #80 (a plan sheet from the earlier AI brand work): decide whether to merge or close.
 - Everything under "Blocked on Aniket" below.
 

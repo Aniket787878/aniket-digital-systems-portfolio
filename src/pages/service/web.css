@@ -108,4 +108,9 @@
   .open h3{display:none}
   .open dl{grid-template-columns:86px 1fr;font-size:16px}
 }
+/* a demo's own phone screen, and the card clear of what it shows */
+@media (max-width:600px){
+  .box{aspect-ratio:var(--phone)}
+  .chip,.client-portal .chip{margin-top:-8px}
+}
 }

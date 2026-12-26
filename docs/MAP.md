@@ -43,7 +43,7 @@ flowchart LR
 
 - Reconnect both Google sign-ins in n8n (Sheets and Gmail; Aniket only), then send one more real `/start` request and check it reaches the sheet and inbox. The one sent on 2026-12-26 did not. Until then a visitor is told, and gets the WhatsApp and email buttons.
 - Safer lead workflow drafted, not installed: [n8n/UPGRADE-V3.md](../n8n/UPGRADE-V3.md) saves each lead in n8n first and warns by a route that is not Google.
-- 137 files in `public/` (about 60 MB) are not read by the site. 95 of them (18 MB) are named in `remotion/` or `scripts/`; 42 (42 MB, mostly old `-v3` films) are named nowhere. Deleting needs Aniket's yes.
+- 95 files in `public/` (about 18 MB) are not read by the site but are named in `remotion/` or `scripts/`: keep them while the films are kept. The 42 that nothing named were deleted on 2026-12-26 (last in `f5596fc`).
 - Open PR #80 (a plan sheet from the earlier AI brand work): decide whether to merge or close.
 - Everything under "Blocked on Aniket" below.
 

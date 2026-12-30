@@ -5,7 +5,7 @@
    nothing ever leaves the machine. Takes a picture of each step. */
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os')
 const assert = require('assert/strict')
-const PW = process.env.PW || 'D:/Downloads/Work/footage/am-multicam/node_modules/playwright-core'
+const PW = process.env.PW || 'M:/Work/Am - Content/video/footage/am-multicam/node_modules/playwright-core'
 const EXE = process.env.CHROME || 'C:/Users/shaha/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
 const SIZES = { laptop: [1440, 900], phone: [390, 844] }
 const dist = path.join(__dirname, '../dist')

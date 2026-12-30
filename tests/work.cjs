@@ -3,7 +3,7 @@
    Serves dist itself (as tests/shots.cjs does). The reels need a browser that
    plays H.264, so this runs in the installed Chrome. */
 const http = require('http'), fs = require('fs'), path = require('path')
-const PW = process.env.PW || 'D:/Downloads/Work/footage/am-multicam/node_modules/playwright-core'
+const PW = process.env.PW || 'M:/Work/Am - Content/video/footage/am-multicam/node_modules/playwright-core'
 const EXE = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const dist = path.join(__dirname, '../dist')
 const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' }

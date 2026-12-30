@@ -4,7 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path')
 const { execFileSync } = require('child_process')
 const { pathToFileURL } = require('url')
-const PW = process.env.PW || 'D:/Downloads/Work/footage/am-multicam/node_modules/playwright-core'
+const PW = process.env.PW || 'M:/Work/Am - Content/video/footage/am-multicam/node_modules/playwright-core'
 const EXE = process.env.CHROME || 'C:/Users/shaha/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
 const root = path.join(__dirname, '..')
 const dist = path.join(root, 'dist')

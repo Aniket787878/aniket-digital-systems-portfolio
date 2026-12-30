@@ -2,7 +2,7 @@
    link goes where it should, and reduced motion shows the end state.
    npm run build, then: node tests/service.cjs  (same server setup as shots.cjs) */
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert')
-const PW = process.env.PW || 'D:/Downloads/Work/footage/am-multicam/node_modules/playwright-core'
+const PW = process.env.PW || 'M:/Work/Am - Content/video/footage/am-multicam/node_modules/playwright-core'
 const EXE = process.env.CHROME || 'C:/Users/shaha/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
 const dist = path.join(__dirname, '../dist')
 const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' }

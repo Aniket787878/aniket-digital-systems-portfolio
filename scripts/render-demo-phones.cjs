@@ -4,7 +4,7 @@
    node scripts/render-demo-phones.cjs [address, default the live site] [outDir] */
 const fs = require('fs'), os = require('os'), path = require('path')
 const { execFileSync } = require('child_process')
-const PW = process.env.PW || 'D:/Downloads/Work/footage/am-multicam/node_modules/playwright-core'
+const PW = process.env.PW || 'M:/Work/Am - Content/video/footage/am-multicam/node_modules/playwright-core'
 const EXE = process.env.CHROME || 'C:/Users/shaha/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
 const base = process.argv[2] || 'https://aniket-portfolio-six-bice.vercel.app'
 const out = process.argv[3] || path.join(__dirname, '../public/work')

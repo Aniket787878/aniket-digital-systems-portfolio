@@ -4,7 +4,7 @@
    Serves dist itself on a free port. Fails on page errors, sideways scroll
    and links that lead nowhere. SIZES=laptop,phone,tablet,small,wide  MAX=pictures per page  WAIT=ms */
 const http = require('http'), fs = require('fs'), path = require('path')
-const PW = process.env.PW || 'D:/Downloads/Work/footage/am-multicam/node_modules/playwright-core'
+const PW = process.env.PW || 'M:/Work/Am - Content/video/footage/am-multicam/node_modules/playwright-core'
 const EXE = process.env.CHROME || 'C:/Users/shaha/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
 const ALL = { laptop: [1440, 900], phone: [390, 844], tablet: [820, 1180], small: [1366, 657], wide: [1920, 1080] }
 const dist = path.join(__dirname, '../dist')
